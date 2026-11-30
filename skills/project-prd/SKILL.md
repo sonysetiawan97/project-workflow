@@ -29,7 +29,7 @@ Synthesis, not an interview. Every fact in `docs/prd.md` comes from the `project
 
 - `glossary.md` exists. If absent, stop and tell the PM to run `project-setup`.
 - The `project-grilling` recap is in this conversation, with its confirmation by the PM. If it is absent or cut off, stop, write nothing, and tell the PM to run `project-grilling` again. Glossary entries and ADRs from the earlier session stay and shorten the re-run.
-- Read `glossary.md` and every ADR in `docs/adr/` with `Cakupan: product` (the `NNNN-<slug>.md` files; `README.md` holds the template, not an ADR).
+- Read `glossary.md` and every ADR in `architectures/adr/` with `Cakupan: product` (the `NNNN-<slug>.md` files; `README.md` holds the template, not an ADR).
 - `docs/prd.md` exists: this is an update. Read it.
 
 Done when the recap is located and the mode (new or update) is known.
@@ -45,6 +45,6 @@ Done when every section holds a recap answer or a placeholder sentence, and no `
 
 ### 3. Approve
 
-Give the PM the path `docs/prd.md` and a one-line summary per section, then ask whether the PM has read the file and approves it. Apply corrections the PM gives; a correction that changes a product decision belongs in an ADR, so write or supersede it as `docs/adr/README.md` describes. Repeat until the PM approves, then set `Status` to `approved`.
+Give the PM the path `docs/prd.md` and a one-line summary per section, then ask whether the PM has read the file and approves it. Apply corrections the PM gives; a correction that changes a product decision belongs in an ADR, so write or supersede it as `architectures/adr/README.md` describes. Repeat until the PM approves, then set `Status` to `approved`.
 
 Done when the PM has approved and `Status` is `approved`, or the PM ends the session with the PRD left as `draft`. Name the next step: `project-fsd`, which reads `docs/prd.md` and can run in a new conversation.

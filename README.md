@@ -1,6 +1,6 @@
 # project-workflow
 
-Kumpulan skill untuk membangun project dari nol: skeleton, grilling PM, PRD, FSD, arsitektur, dan contract.
+Kumpulan skill untuk membangun project dari nol: skeleton, grilling PM, PRD, FSD, arsitektur, contract, dan Tiket.
 
 ## Skill
 
@@ -10,10 +10,9 @@ Kumpulan skill untuk membangun project dari nol: skeleton, grilling PM, PRD, FSD
 | 2 | `project-grilling` | PM | `glossary.md`, ADR produk | tersedia |
 | 3 | `project-prd` | PM | `docs/prd.md` | tersedia |
 | 4 | `project-fsd` | PM/BA | `docs/fsd.md` | tersedia |
-| 5 | `project-architecture` | tech lead | `architecture/`, ADR teknis | tersedia |
-| 6 | `project-contract` | tech lead | `contract/` | tersedia |
-
-Setelah keenamnya, per fitur: tiket per divisi di `docs/tracker/<divisi>/<fitur>/`. Skill tahap ini belum dibuat.
+| 5 | `project-architecture` | tech lead | `architectures/`, ADR teknis | tersedia |
+| 6 | `project-contract` | tech lead | `contracts/` | tersedia |
+| 7 | `project-task` | PM | `docs/tasks.md`, Tiket di `docs/tasks/dev/` | tersedia |
 
 ## Struktur Project yang Dihasilkan
 
@@ -21,13 +20,14 @@ Setelah keenamnya, per fitur: tiket per divisi di `docs/tracker/<divisi>/<fitur>
 AGENTS.md            sumber utama instruksi agent
 CLAUDE.md            berisi @AGENTS.md
 glossary.md
-architecture/        overview.md, domain-model.md, data-model.md, stack.md
-contract/            README.md, http/<service>.openapi.yaml
+architectures/       overview.md, domain-model.md, data-model.md, stack.md
+  adr/               README.md (template ADR), 0001-<slug>.md, ...
+contracts/           README.md, http/<service>.openapi.yaml
 docs/
   prd.md
   fsd.md
-  adr/               README.md (template ADR), 0001-<slug>.md, ...
-  tracker/           README.md (template tiket), <divisi>/<fitur>/<NN>-<slug>.md
+  tasks.md           Daftar Task: arti kode dan tabel semua Tiket
+  tasks/             <divisi>/f-NN-NN-<slug>.md
 apps/<app>/          repo terpisah, diabaikan .gitignore
 skills/              skill khusus project
 .gitignore
@@ -41,7 +41,7 @@ skills/              skill khusus project
 - Nama file dan folder huruf kecil kebab-case, kecuali `AGENTS.md`, `CLAUDE.md`, `SKILL.md`, `README.md`, `LICENSE`.
 - Satu artefak, satu template, satu skill pemilik. Pengecualian: glossary dan ADR ditulis oleh skill yang sedang berjalan.
 - Template milik satu skill ada di `skills/<skill>/templates/`, dengan path yang mencerminkan path di project.
-- Template bersama (ADR, glossary, tiket) ada di `skills/project-setup/templates/`. `project-setup` menyalinnya ke project, lalu semua skill membacanya dari project.
+- Template bersama (ADR, glossary) ada di `skills/project-setup/templates/`. `project-setup` menyalinnya ke project, lalu semua skill membacanya dari project.
 - Placeholder `{{HURUF_BESAR}}` diisi `project-setup`. Placeholder `{{teks biasa}}` diisi skill pemilik artefak.
 - Keputusan desain repo ini ada di `docs/adr/`. Istilah ada di `glossary.md`.
 
@@ -54,7 +54,7 @@ skills/              skill khusus project
 
 ## Install
 
-Pasang keenam skill di level user lewat [`skills`](https://www.npmjs.com/package/skills):
+Pasang ketujuh skill di level user lewat [`skills`](https://www.npmjs.com/package/skills):
 
 ```sh
 npx skills add sonysetiawan97/project-workflow -g --skill '*'
@@ -63,7 +63,7 @@ npx skills add sonysetiawan97/project-workflow -g --skill '*'
 CLI menanyakan agent yang dipasangi; tambahkan `-a claude-code` untuk langsung memilih Claude Code.
 
 - Update ke versi terbaru: `npx skills update -g`.
-- Uninstall: `npx skills remove -g --skill project-setup project-grilling project-prd project-fsd project-architecture project-contract`.
+- Uninstall: `npx skills remove -g --skill project-setup project-grilling project-prd project-fsd project-architecture project-contract project-task`.
 
 ## Cara Pakai
 
@@ -73,6 +73,7 @@ Semua skill dijalankan manual dengan mengetik namanya, misalnya `/project-setup`
 2. **PM**: `/project-grilling`, lalu `/project-prd` di percakapan yang sama. PRD disusun dari rekap grilling, jadi jangan membuka percakapan baru di antara keduanya.
 3. **PM/BA**: `/project-fsd`, setelah PRD berstatus `approved`. Boleh dilanjutkan di percakapan baru; skill melanjutkan dari fitur yang belum ditulis.
 4. **Tech lead**: `/project-architecture`, setelah FSD berstatus `approved`, lalu `/project-contract`. Setiap file diusulkan agent dan dikonfirmasi tech lead.
+5. **PM**: `/project-task`, setelah contract dikonfirmasi. Tiket diusulkan per fitur dan dikonfirmasi PM. Jalankan lagi setelah PRD atau FSD berubah.
 
 ## Lisensi
 

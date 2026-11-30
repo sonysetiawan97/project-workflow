@@ -14,4 +14,4 @@
 
 ## Integrasi
 
-{{cara antar-app dan sistem luar berkomunikasi; rujuk file di `contract/`.}}
+{{cara antar-app dan sistem luar berkomunikasi; rujuk file di `contracts/`.}}

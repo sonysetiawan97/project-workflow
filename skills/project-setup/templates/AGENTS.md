@@ -9,10 +9,11 @@
 | `glossary.md` | bahasa domain project; template di header file | skill yang sedang berjalan |
 | `docs/prd.md` | PRD | `project-prd` |
 | `docs/fsd.md` | FSD | `project-fsd` |
-| `docs/adr/` | catatan keputusan; template di `docs/adr/README.md` | skill yang sedang memutuskan |
-| `architecture/` | model domain, sistem, data, stack | `project-architecture` |
-| `contract/` | OpenAPI antar-app, sumber kebenaran antarmuka | `project-contract` |
-| `docs/tracker/<divisi>/<fitur>/` | tiket per divisi; template di `docs/tracker/README.md` | breakdown tiket per fitur |
+| `architectures/` | model domain, sistem, data, stack | `project-architecture` |
+| `architectures/adr/` | catatan keputusan semua cakupan; template di `architectures/adr/README.md` | skill yang sedang memutuskan |
+| `contracts/` | OpenAPI antar-app, sumber kebenaran antarmuka | `project-contract` |
+| `docs/tasks.md` | Daftar Task: arti kode rujukan dan tabel semua Tiket | `project-task` |
+| `docs/tasks/<divisi>/` | Tiket per divisi, `f-NN-NN-<slug>.md` | `project-task` |
 | `apps/<app>/` | kode aplikasi | divisi dev |
 | `skills/` | skill khusus project; aturan di `skills/README.md` | tim |
 
@@ -22,8 +23,9 @@
 - Dokumen ditulis dalam bahasa Indonesia.
 - Setiap dokumen mengikuti templatenya persis: heading dan field sama, urutan sama.
 - Pakai istilah dari `glossary.md`.
-- Ubah `contract/` dulu, baru kode di `apps/`.
+- Ubah `contracts/` dulu, baru kode di `apps/`.
 - Keputusan yang sulit dibalik dicatat sebagai ADR.
+- Yang mengubah `Status` sebuah Tiket juga mengubah kolom `Status` Tiket itu di `docs/tasks.md`, di edit yang sama.
 - Hapus `.gitkeep` dari folder yang sudah berisi file lain.
 
 ## Workflow
@@ -31,10 +33,9 @@
 1. `project-grilling`: PM, tanya jawab sampai fitur, aktor, dan scope jelas.
 2. `project-prd`: PM, menulis `docs/prd.md`.
 3. `project-fsd`: PM/BA, menulis `docs/fsd.md` dari PRD.
-4. `project-architecture`: tech lead, menulis `architecture/` dan ADR teknis.
-5. `project-contract`: tech lead, menulis `contract/`.
-
-Setelah itu, per fitur: tiket per divisi di `docs/tracker/`.
+4. `project-architecture`: tech lead, menulis `architectures/` dan ADR teknis.
+5. `project-contract`: tech lead, menulis `contracts/`.
+6. `project-task`: PM, menulis `docs/tasks.md` dan Tiket di `docs/tasks/dev/`.
 
 ## Commands
 

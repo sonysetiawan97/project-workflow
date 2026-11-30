@@ -25,7 +25,7 @@ Contoh yang layak: pilihan database, auth provider, monorepo, REST vs event, bat
 | `product` | `project-grilling` | PM |
 | `architecture` | `project-architecture` | tech lead |
 | `contract` | `project-contract` | tech lead |
-| `<divisi>` (lihat `docs/tracker/README.md`) | skill divisi | lead divisi |
+| `<divisi>` (folder di bawah `docs/tasks/`) | skill divisi | lead divisi |
 
 ADR ditulis oleh skill yang sedang berjalan, setelah Pemutus mengonfirmasi keputusan di sesi itu.
 

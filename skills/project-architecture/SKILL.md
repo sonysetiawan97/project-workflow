@@ -1,12 +1,12 @@
 ---
 name: project-architecture
-description: Propose architecture/ (overview, stack, domain model, data model) from the approved FSD one file at a time, each confirmed by the tech lead, plus technical ADRs. Run after project-fsd.
+description: Propose architectures/ (overview, stack, domain model, data model) from the approved FSD one file at a time, each confirmed by the tech lead, plus technical ADRs. Run after project-fsd.
 disable-model-invocation: true
 ---
 
 # Project architecture
 
-The agent proposes, the tech lead decides. Each of the four files in `architecture/` is derived from the PRD, the FSD, the ADRs and any existing code, written to disk, and confirmed by the tech lead as reviewed and correct before the next file starts.
+The agent proposes, the tech lead decides. Each of the four files in `architectures/` is derived from the PRD, the FSD, the ADRs and any existing code, written to disk, and confirmed by the tech lead as reviewed and correct before the next file starts.
 
 ## Language
 
@@ -19,16 +19,16 @@ In this order; each builds on the ones before it.
 
 | Project path | Template | Holds |
 |---|---|---|
-| `architecture/overview.md` | `templates/architecture/overview.md` | system context, apps under `apps/`, integrations |
-| `architecture/stack.md` | `templates/architecture/stack.md` | technology per layer, non-functional targets |
-| `architecture/domain-model.md` | `templates/architecture/domain-model.md` | entities, aggregates, relations, state machines |
-| `architecture/data-model.md` | `templates/architecture/data-model.md` | ERD and tables |
+| `architectures/overview.md` | `templates/architectures/overview.md` | system context, apps under `apps/`, integrations |
+| `architectures/stack.md` | `templates/architectures/stack.md` | technology per layer, non-functional targets |
+| `architectures/domain-model.md` | `templates/architectures/domain-model.md` | entities, aggregates, relations, state machines |
+| `architectures/data-model.md` | `templates/architectures/data-model.md` | ERD and tables |
 
 Follow each template exactly: same headings, same fields, same order, nothing added. Repeated blocks (`### {{nama_tabel}}`, table rows) repeat as often as needed. `Tanggal` is the date the file was last written or confirmed. A section with no answer holds "Belum diputuskan."
 
 The `Container` table in `overview.md` names each app's technology, so settle the technology per app while writing `overview.md`; `stack.md` then adds versions and the remaining layers.
 
-Endpoint paths, payloads and schemas belong to `project-contract`. `overview.md` names which `contract/http/<service>.openapi.yaml` covers each integration, not its content.
+Endpoint paths, payloads and schemas belong to `project-contract`. `overview.md` names which `contracts/http/<service>.openapi.yaml` covers each integration, not its content.
 
 ## Process
 
@@ -36,10 +36,10 @@ Endpoint paths, payloads and schemas belong to `project-contract`. `overview.md`
 
 - `glossary.md` exists. If absent, stop and tell the user to run `project-setup`.
 - `docs/fsd.md` exists with `Status: approved`. If absent or `draft`, stop and tell the user to finish `project-fsd`.
-- Read `glossary.md`, every ADR in `docs/adr/` (the `NNNN-<slug>.md` files; `README.md` holds the template, not an ADR), `docs/prd.md`, `docs/fsd.md`, and every file in `architecture/`.
+- Read `glossary.md`, every ADR in `architectures/adr/` (the `NNNN-<slug>.md` files; `README.md` holds the template, not an ADR), `docs/prd.md`, `docs/fsd.md`, and the four files in `architectures/`.
 - `apps/` holds code: read its manifests (`package.json`, `go.mod`, `pyproject.toml`, ...), folder structure, and any schema or migration files. Existing code is the default answer: proposals follow its stack and structure unless the tech lead decides to change them through an ADR.
-- `architecture/` holds files: list the `Riwayat Perubahan` lines in `docs/prd.md` and `docs/fsd.md` dated on or after the newest `Tanggal` in `architecture/`; a line dated on that `Tanggal` itself counts only if the files do not reflect it yet. These are upstream changes the files may not reflect yet; show them to the tech lead before step 2, and propose the changes they need in the files they touch.
-- List every ADR whose `Konsekuensi` has an `architecture/ perlu diubah: <file>, <file>: <what changes>` line. Each named file that does not cite the ADR yet has a **pending ADR change**; that file is not done until the change is applied and the file cites the ADR.
+- Any of the four files exists: list the `Riwayat Perubahan` lines in `docs/prd.md` and `docs/fsd.md` dated on or after the newest `Tanggal` among them; a line dated on that `Tanggal` itself counts only if the files do not reflect it yet. These are upstream changes the files may not reflect yet; show them to the tech lead before step 2, and propose the changes they need in the files they touch.
+- List every ADR whose `Konsekuensi` has an `architectures/ perlu diubah: <file>, <file>: <what changes>` line. Each named file that does not cite the ADR yet has a **pending ADR change**; that file is not done until the change is applied and the file cites the ADR.
 
 Done when each of the four files is marked absent or present, the upstream changes and the pending ADR changes are known, and the stack and structure of any existing code is known.
 
@@ -54,7 +54,7 @@ For each file, in order:
 
 While proposing:
 
-- A decision that meets the three conditions in `docs/adr/README.md` and is confirmed by the tech lead goes into an ADR with `Cakupan: architecture`, `Pemutus: tech lead`, `Sumber: sesi arsitektur YYYY-MM-DD`. `stack.md` cites it in the `ADR` column.
+- A decision that meets the three conditions in `architectures/adr/README.md` and is confirmed by the tech lead goes into an ADR with `Cakupan: architecture`, `Pemutus: tech lead`, `Sumber: sesi arsitektur YYYY-MM-DD`. `stack.md` cites it in the `ADR` column.
 - Every version in `stack.md` is checked against its source (`npm view <package> version`, the official release page) at the time of writing; a version that cannot be checked is written as "perlu dicek".
 - A domain term that settles goes into `glossary.md`, following the template in its header comment. The definition says what the term is, not what it does.
 - A decision that also touches product behaviour, compliance or personal data (a retention period, who may see what): write it as its own ADR, separate from the technical decisions around it, so that a rejection by the PM supersedes only that decision. Ask the tech lead to choose, recommended answer first:
@@ -66,6 +66,6 @@ Done per file when the tech lead confirms it is reviewed and correct and no `{{`
 
 ### 3. Close
 
-List every `Pertanyaan Terbuka` entry in `docs/prd.md` and `docs/fsd.md` addressed to the tech lead, each with where it is now answered (an `architecture/` file or `ADR-NNNN`) or "belum terjawab". Also list every ADR with a `FSD perlu diubah:` line. Tell the PM/BA to run `project-fsd` to apply those changes and clear the answered FSD entries; answered PRD entries are cleared at the next `project-grilling` and `project-prd` run.
+List every `Pertanyaan Terbuka` entry in `docs/prd.md` and `docs/fsd.md` addressed to the tech lead, each with where it is now answered (an `architectures/` file or `ADR-NNNN`) or "belum terjawab". Also list every ADR with a `FSD perlu diubah:` line. Tell the PM/BA to run `project-fsd` to apply those changes and clear the answered FSD entries; answered PRD entries are cleared at the next `project-grilling` and `project-prd` run.
 
 Name the ADRs written this session and the next step: `project-contract`, run by the tech lead.
