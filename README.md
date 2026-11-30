@@ -1,6 +1,6 @@
 # project-workflow
 
-Kumpulan skill untuk membangun project dari nol: skeleton, grilling PM, PRD, FSD, arsitektur, dan contract. Konsep baru, terpisah dari skill `ss-*` dan menggantikannya.
+Kumpulan skill untuk membangun project dari nol: skeleton, grilling PM, PRD, FSD, arsitektur, dan contract.
 
 ## Skill
 
