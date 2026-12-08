@@ -32,15 +32,23 @@ Kelompok kerja yang mengerjakan Tiket secara paralel; default `dev`, `qc`, `ui-u
 _Hindari_: Tim, departemen
 
 **Fitur**:
-Kemampuan produk yang didaftarkan di PRD dengan ID `F-01`.
+Kemampuan produk yang didaftarkan di PRD dengan ID `F-01`; `F-00` dicadangkan untuk Fondasi.
 _Hindari_: Modul, feature
+
+**Fondasi**:
+Fitur cadangan `F-00` berisi pekerjaan teknis yang dibutuhkan banyak Fitur, misalnya migration awal; Sub-Fitur-nya didaftarkan di `architectures/overview.md`, bukan di PRD.
+_Hindari_: Groundwork, setup, init
+
+**Sub-Fitur**:
+Bagian dari sebuah Fitur dengan ID `F-01.01`, dispesifikasikan di FSD, atau di `architectures/overview.md` untuk Fondasi; setiap Fitur punya minimal satu.
+_Hindari_: Sub-feat, sub-modul, child feature
 
 **Aturan Bisnis**:
 Aturan perilaku sistem di FSD dengan ID global `BR-001`.
 _Hindari_: Business rule, rule
 
 **Tiket**:
-Satu unit kerja kecil satu Divisi untuk satu Fitur dan satu Aplikasi, disimpan di `docs/tasks/<divisi>/f-NN-NN-<slug>.md` dan dirujuk `<divisi>/f-NN-NN`.
+Satu unit kerja kecil satu Divisi untuk satu Sub-Fitur dan satu Aplikasi, disimpan di `docs/tasks/<divisi>/f-NN-NN-<app>-NN-<slug>.md` dan dirujuk `<divisi>/f-NN-NN-<app>-NN`, misalnya `dev/f-01-02-api-01`.
 _Hindari_: Issue, task
 
 **Daftar Task**:

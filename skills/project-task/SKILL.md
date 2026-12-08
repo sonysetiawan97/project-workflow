@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Project task
 
-The agent proposes, the PM decides. Each PRD feature is broken into Tickets for the `dev` division, derived from the PRD, the FSD, `architectures/` (including its ADRs) and `contracts/`, confirmed by the PM, and written one file per Ticket. `docs/tasks.md` is the PM's overview of every Ticket. This version writes Tickets for `dev` only.
+The agent proposes, the PM decides. Each sub-feature, from the FSD and from the `Fondasi` table in `architectures/overview.md`, is broken into Tickets for the `dev` division, derived from the PRD, the FSD, `architectures/` (including its ADRs) and `contracts/`, confirmed by the PM, and written one file per Ticket. `docs/tasks.md` is the PM's overview of every Ticket. This version writes Tickets for `dev` only.
 
 ## Language
 
@@ -18,7 +18,7 @@ The agent proposes, the PM decides. Each PRD feature is broken into Tickets for 
 | Project path | Template |
 |---|---|
 | `docs/tasks.md` | `templates/docs/tasks.md` |
-| `docs/tasks/<division>/f-NN-NN-<slug>.md` | `templates/docs/tasks/ticket.md` |
+| `docs/tasks/<division>/f-NN-NN-<app>-NN-<slug>.md` | `templates/docs/tasks/ticket.md` |
 
 Both templates belong to this skill; `project-setup` does not copy them, so `docs/tasks.md` does not exist before this skill runs. Follow each template exactly: same headings, same fields, same order, nothing added. A field or section with no answer holds the sentence its placeholder names ("Tidak ada.", "Belum ada.").
 
@@ -26,18 +26,19 @@ Both templates belong to this skill; `project-setup` does not copy them, so `doc
 
 | Item | Rule |
 |---|---|
-| Path | `docs/tasks/<division>/f-NN-NN-<slug>.md`, flat: no subfolders under the division |
-| First `NN` | the feature's number from the PRD's `Fitur` table: `F-03` gives `f-03` |
-| Second `NN` | two digits from `01`, the Ticket's order within the feature for that division; blockers first |
+| Path | `docs/tasks/<division>/f-NN-NN-<app>-NN-<slug>.md`, flat: no subfolders under the division |
+| First and second `NN` | the sub-feature's ID: `F-03.02` gives `f-03-02`; `F-00.NN` for a `Fondasi` row |
+| `<app>` | the Ticket's `Aplikasi`, its folder name under `apps/` |
+| Last `NN` | two digits from `01`, the Ticket's order within its sub-feature, app and division; blockers first |
 | `<slug>` | lowercase kebab-case from the title |
-| ID | `<division>/f-NN-NN`, e.g. `dev/f-01-02`; never renumbered or reused. A new Ticket for a feature takes that feature's highest number plus one |
+| ID | `<division>/f-NN-NN-<app>-NN`, e.g. `dev/f-01-02-api-01`; never renumbered or reused. A new Ticket takes the highest last number for its sub-feature, app and division plus one |
 | `Status` | `todo`, `in-progress`, `blocked`, `review`, `done`; a new Ticket is `todo` |
 | `Aplikasi` | one folder under `apps/`, as listed in `architectures/overview.md` |
-| `Rujukan` | the `F-NN`, every `BR-NNN` the Ticket enforces, and any `ADR-NNNN` that constrains it |
+| `Rujukan` | the `F-NN.NN`, every `BR-NNN` the Ticket enforces, and any `ADR-NNNN` that constrains it |
 | `Operasi Kontrak` | `<service>: <operationId>` for each operation in `contracts/http/<service>.openapi.yaml` the Ticket implements or calls; `<service>: <METHOD> <path>` when the operation has no `operationId`; "Tidak ada." when none |
 | `Diblokir oleh` | IDs of the Tickets that must be `done` first, from any division; no cycles |
 
-Size: one Aplikasi, done in one working day or less. Every `Kriteria Penerimaan` line names the `BR-NNN` it checks, and the operation it uses when there is one. A Ticket that spans two apps or more than a day is split. Groundwork several features need (a migration, an auth middleware) goes to the lowest-numbered feature that needs it; later Tickets list it in `Diblokir oleh`.
+Size: one Aplikasi, done in one working day or less. Every `Kriteria Penerimaan` line names the `BR-NNN` it checks, and the operation it uses when there is one. A Ticket that spans two apps or more than a day is split. Groundwork several features need (a migration, an auth middleware) belongs to its `Fondasi` sub-feature; the Tickets that need it list its Ticket in `Diblokir oleh`. Groundwork with no `Fondasi` row needs a change to `architectures/`.
 
 The Ticket file is the source of truth for `Status`. Whoever changes a Ticket's `Status` also changes its `Status` cell in `docs/tasks.md` in the same edit; every run of this skill rebuilds the index from the Ticket files anyway.
 
@@ -51,16 +52,16 @@ The Ticket file is the source of truth for `Status`. Whoever changes a Ticket's 
 - List the divisions: the folders under `docs/tasks/`. If `docs/tasks/dev/` is absent, it is created in step 3.
 - List the `Riwayat Perubahan` lines in `docs/prd.md` and `docs/fsd.md` dated after the newest `Tanggal` in `contracts/README.md`. If any exist, the contract may not reflect them: show them and ask the PM, recommended answer first, whether to stop so the tech lead runs `project-architecture` and `project-contract` first, or to continue and leave `Operasi Kontrak` for the affected Tickets as "Tidak ada." with the reason in `Catatan`.
 - Compare the sources with the existing `dev` Tickets:
-  - A feature in the PRD with no `dev` Ticket, or a `BR-NNN` in the FSD that no `dev` Ticket's `Rujukan` cites, is **uncovered**.
-  - A Ticket whose `Tujuan` or `Kriteria Penerimaan` no longer matches the FSD, whose cited `BR-NNN` or operation no longer exists, or whose feature left the PRD, is **stale**.
+  - A sub-feature in the FSD or in `Fondasi` with no `dev` Ticket, or a `BR-NNN` in the FSD that no `dev` Ticket's `Rujukan` cites, is **uncovered**.
+  - A Ticket whose `Tujuan` or `Kriteria Penerimaan` no longer matches the FSD, whose cited `BR-NNN` or operation no longer exists, or whose sub-feature left the FSD or `Fondasi`, is **stale**.
 
-Done when the divisions, the uncovered features and rules, and the stale Tickets are known. The **queue** is every feature with something uncovered or stale: must first, then should, then could, PRD order within each priority.
+Done when the divisions, the uncovered features and rules, and the stale Tickets are known. The **queue** is every feature with something uncovered or stale: `F-00` first, then must, then should, then could, PRD order within each priority.
 
 ### 2. Propose each feature
 
 For each feature in the queue:
 
-1. Derive the Tickets from the feature's FSD section (flows, `Aturan Bisnis`, `Field dan Validasi`, `State dan Transisi`), the operations tagged with its `F-NN` in `contracts/`, the tables in `architectures/data-model.md`, and the apps in `architectures/overview.md`.
+1. Derive the Tickets per sub-feature from its FSD section (flows, `Aturan Bisnis`, `Field dan Validasi`, `State dan Transisi`) or its `Fondasi` row, the operations tagged with its `F-NN.NN` in `contracts/`, the tables in `architectures/data-model.md`, and the apps in `architectures/overview.md`.
 2. Show the PM the proposed list: ID, title, Aplikasi, the `BR-NNN` and operations each covers, and `Diblokir oleh`. Ask only what cannot be derived, one question at a time, recommended answer first, with the reason.
 3. Apply corrections until the PM confirms the list, then write each Ticket from its template.
 
@@ -68,11 +69,11 @@ Stale Tickets:
 
 - `todo`: change the file in place to match the sources.
 - Any other status: leave its content as it is. Write the change as a new Ticket, and add a dated `Komentar` to the old one that names the new Ticket's ID and what changed.
-- Feature left the PRD: ask the PM, recommended answer first. A `todo` Ticket may be deleted, and its ID is not reused; any other Ticket keeps its file and gets a dated `Komentar` saying the feature was removed.
+- Sub-feature left the FSD or `Fondasi`: ask the PM, recommended answer first. A `todo` Ticket may be deleted, and its ID is not reused; any other Ticket keeps its file and gets a dated `Komentar` saying the sub-feature was removed.
 
 The Tickets need a change to the PRD, FSD, `architectures/` or `contracts/` (a rule with no operation, an operation with no table): stop. Keep the Tickets already written, run step 3 for them, and tell the user which skill to run: `project-grilling` and `project-prd`, `project-fsd`, `project-architecture`, or `project-contract`. Then run `project-task` again to resume. A domain term that settles goes into `glossary.md`, following the template in its header comment. The definition says what the term is, not what it does.
 
-Done per feature when the PM confirms its Tickets and they are written. Done for the step when every feature in the PRD has at least one `dev` Ticket, every `BR-NNN` in the FSD is cited by a `dev` Ticket, every operation in `contracts/` appears in some Ticket's `Operasi Kontrak`, every ID in `Diblokir oleh` exists with no cycle, and no `{{` remains in any Ticket.
+Done per feature when the PM confirms its Tickets and they are written. Done for the step when every sub-feature in the FSD and in `Fondasi` has at least one `dev` Ticket, every `BR-NNN` in the FSD is cited by a `dev` Ticket, every operation in `contracts/` appears in some Ticket's `Operasi Kontrak`, every ID in `Diblokir oleh` exists with no cycle, and no `{{` remains in any Ticket.
 
 ### 3. Index
 

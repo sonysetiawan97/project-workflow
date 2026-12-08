@@ -1,6 +1,6 @@
 ---
 name: project-architecture
-description: Propose architectures/ (overview, stack, domain model, data model) from the approved FSD one file at a time, each confirmed by the tech lead, plus technical ADRs. Run after project-fsd.
+description: Propose architectures/ (overview, stack, domain model, data model) from the FSD one file at a time, each confirmed by the tech lead, plus technical ADRs. Run after project-fsd.
 disable-model-invocation: true
 ---
 
@@ -19,7 +19,7 @@ In this order; each builds on the ones before it.
 
 | Project path | Template | Holds |
 |---|---|---|
-| `architectures/overview.md` | `templates/architectures/overview.md` | system context, apps under `apps/`, integrations |
+| `architectures/overview.md` | `templates/architectures/overview.md` | system context, apps under `apps/`, integrations, Fondasi sub-features |
 | `architectures/stack.md` | `templates/architectures/stack.md` | technology per layer, non-functional targets |
 | `architectures/domain-model.md` | `templates/architectures/domain-model.md` | entities, aggregates, relations, state machines |
 | `architectures/data-model.md` | `templates/architectures/data-model.md` | ERD and tables |
@@ -35,7 +35,7 @@ Endpoint paths, payloads and schemas belong to `project-contract`. `overview.md`
 ### 1. Check
 
 - `glossary.md` exists. If absent, stop and tell the user to run `project-setup`.
-- `docs/fsd.md` exists with `Status: approved`. If absent or `draft`, stop and tell the user to finish `project-fsd`.
+- `docs/fsd.md` exists. If absent, stop and tell the user to run `project-fsd`. If its `Status` is `draft`, warn the user that the FSD is not approved yet and continue.
 - Read `glossary.md`, every ADR in `architectures/adr/` (the `NNNN-<slug>.md` files; `README.md` holds the template, not an ADR), `docs/prd.md`, `docs/fsd.md`, and the four files in `architectures/`.
 - `apps/` holds code: read its manifests (`package.json`, `go.mod`, `pyproject.toml`, ...), folder structure, and any schema or migration files. Existing code is the default answer: proposals follow its stack and structure unless the tech lead decides to change them through an ADR.
 - Any of the four files exists: list the `Riwayat Perubahan` lines in `docs/prd.md` and `docs/fsd.md` dated on or after the newest `Tanggal` among them; a line dated on that `Tanggal` itself counts only if the files do not reflect it yet. These are upstream changes the files may not reflect yet; show them to the tech lead before step 2, and propose the changes they need in the files they touch.
@@ -57,8 +57,9 @@ While proposing:
 - A decision that meets the three conditions in `architectures/adr/README.md` and is confirmed by the tech lead goes into an ADR with `Cakupan: architecture`, `Pemutus: tech lead`, `Sumber: sesi arsitektur YYYY-MM-DD`. `stack.md` cites it in the `ADR` column.
 - Every version in `stack.md` is checked against its source (`npm view <package> version`, the official release page) at the time of writing; a version that cannot be checked is written as "perlu dicek".
 - A domain term that settles goes into `glossary.md`, following the template in its header comment. The definition says what the term is, not what it does.
+- Technical work that features need before they can be built and that no FSD sub-feature owns (initial migration, auth middleware, app scaffolding) goes into the `Fondasi` table of `overview.md` as sub-features of the reserved feature `F-00`: `F-00.01`, `F-00.02`, ...; a new row takes the highest number plus one, and an existing ID is never renumbered or reused. `Fondasi` holds "Tidak ada." when the tech lead confirms there is none.
 - A decision that also touches product behaviour, compliance or personal data (a retention period, who may see what): write it as its own ADR, separate from the technical decisions around it, so that a rejection by the PM supersedes only that decision. Ask the tech lead to choose, recommended answer first:
-  - **Decide now**: write the ADR and add a line to its `Konsekuensi`: `FSD perlu diubah: <F-NN>, <what changes>`. `project-fsd` applies it on its next run.
+  - **Decide now**: write the ADR and add a line to its `Konsekuensi`: `FSD perlu diubah: <F-NN.NN>, <what changes>`, or `<F-NN>` when the change is to the whole feature. `project-fsd` applies it on its next run.
   - **PM first**: stop, as in the next bullet, so the PM/BA settles it in the FSD before the architecture builds on it.
 - The architecture needs a change to the FSD or PRD (a business rule that cannot be built, a missing feature): stop. Keep the confirmed files, tell the user to run `project-fsd` (or `project-grilling` and `project-prd` for a PRD change), then `project-architecture` again to resume.
 

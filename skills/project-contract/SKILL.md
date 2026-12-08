@@ -29,7 +29,7 @@ The agent proposes, the tech lead decides. Each service's OpenAPI file is derive
 | Path segment | lowercase kebab-case | `/data-pelanggan/{id}` |
 | Schema name | PascalCase glossary term | `Pelanggan` |
 | Field and parameter | snake_case, matching the column in `architectures/data-model.md` when one exists | `tanggal_lahir` |
-| Operation tags | the `F-NN` of every FSD feature it serves | `tags: [F-01]` |
+| Operation tags | the `F-NN.NN` of every sub-feature it serves, from the FSD or the `Fondasi` table in `architectures/overview.md` | `tags: [F-01.02]` |
 | Operation `description` | ends with the BR IDs the operation enforces | `Menegakkan BR-003, BR-007.` |
 
 Versioning follows `contracts/README.md`: a new file starts at `0.1.0`. While the version is `0.x`, every change bumps the minor and needs no ADR, because no consumer has been released against it. The tech lead sets `1.0.0` when the first consumer app is released; from then on a non-breaking change bumps the minor, and a breaking change bumps the major and needs an ADR with `Cakupan: contract`, `Pemutus: tech lead`, `Sumber: sesi contract YYYY-MM-DD`.
@@ -39,7 +39,7 @@ Versioning follows `contracts/README.md`: a new file starts at `0.1.0`. While th
 ### 1. Check
 
 - `glossary.md` exists. If absent, stop and tell the user to run `project-setup`.
-- `docs/fsd.md` exists with `Status: approved`. If absent or `draft`, stop and tell the user to finish `project-fsd`.
+- `docs/fsd.md` exists. If absent, stop and tell the user to run `project-fsd`. If its `Status` is `draft`, warn the user that the FSD is not approved yet and continue.
 - All four files in `architectures/` exist. If any is absent, stop and tell the user to run `project-architecture`.
 - No ADR change is pending. An ADR whose `Konsekuensi` has a `FSD perlu diubah:` line that no `Riwayat Perubahan` line in `docs/fsd.md` names, or an `architectures/ perlu diubah:` line whose named files do not all cite the ADR: stop, and tell the user to run `project-fsd` or `project-architecture` first.
 - Read `glossary.md`, every ADR in `architectures/adr/` (the `NNNN-<slug>.md` files; `README.md` holds the template, not an ADR), `docs/fsd.md`, the four files in `architectures/`, and everything in `contracts/`.
@@ -55,7 +55,7 @@ For each service, in `overview.md` order:
 
 1. Confirmed: show its upstream changes and propose the contract changes they need, if any. Then ask the tech lead whether it has been reviewed and is correct. Yes means the file is done and its row's `Tanggal` becomes today; otherwise take the change, classify it as breaking or non-breaking, and go to step 5.
 2. Draft: go to step 3 with the draft as the proposal.
-3. Absent: derive the paths, operations and schemas from the FSD features this service serves: flows give operations, `Field dan Validasi` gives schemas and error responses, `State dan Transisi` gives status enums. Ask the tech lead only what cannot be derived, one question at a time, recommended answer first, with the reason.
+3. Absent: derive the paths, operations and schemas from the FSD sub-features and `Fondasi` rows this service serves: flows give operations, `Field dan Validasi` gives schemas and error responses, `State dan Transisi` gives status enums. Ask the tech lead only what cannot be derived, one question at a time, recommended answer first, with the reason.
 4. Write the file, check it, then ask the tech lead to review it and say whether it is correct.
 5. Apply corrections, bump `info.version` as the versioning rules require, check again, and ask again, until the tech lead confirms. Then add or update the service's row in `contracts/README.md` (writing the file from its template if absent) with today as `Tanggal`; the row marks the file as confirmed.
 
@@ -67,7 +67,7 @@ python3 -c 'import sys,re,yaml; t=open(sys.argv[1]).read(); d=yaml.safe_load(t);
 
 The contract needs a change to `architectures/`, the FSD or the PRD (a missing entity, an unbuildable rule): stop. Keep the confirmed files and the current draft, and name the draft in the stop message. Tell the user which skills to run, in order: a change that also adds behaviour for an actor (a setting, a screen, a flow) goes to `project-fsd` first, then `project-architecture`; a purely technical gap goes to `project-architecture` alone. Then run `project-contract` again to resume. A domain term that settles goes into `glossary.md`, following the template in its header comment. The definition says what the term is, not what it does.
 
-Done per file when the check passes and the tech lead confirms it. Done for the step when every service is confirmed, every FSD feature that calls a service has at least one operation tagged with its `F-NN`, and every cited `BR-NNN` exists in `docs/fsd.md`.
+Done per file when the check passes and the tech lead confirms it. Done for the step when every service is confirmed, every sub-feature that calls a service has at least one operation tagged with its `F-NN.NN`, and every cited `BR-NNN` exists in `docs/fsd.md`.
 
 ### 3. Index
 
