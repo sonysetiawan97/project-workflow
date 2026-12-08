@@ -15,3 +15,9 @@
 ## Integrasi
 
 {{cara antar-app dan sistem luar berkomunikasi; rujuk file di `contracts/`.}}
+
+## Fondasi
+
+| ID | Nama | Deskripsi |
+|---|---|---|
+| {{F-00.01}} | {{nama sub-fitur, misalnya init migration}} | {{1-2 kalimat: pekerjaan teknis dan Fitur yang membutuhkannya}} |

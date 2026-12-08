@@ -24,10 +24,11 @@ architectures/       overview.md, domain-model.md, data-model.md, stack.md
   adr/               README.md (template ADR), 0001-<slug>.md, ...
 contracts/           README.md, http/<service>.openapi.yaml
 docs/
+  project.md         ID Project, nama, deskripsi, Peserta
   prd.md
   fsd.md
   tasks.md           Daftar Task: arti kode dan tabel semua Tiket
-  tasks/             <divisi>/f-NN-NN-<slug>.md
+  tasks/             <divisi>/f-NN-NN-<app>-NN-<slug>.md
 apps/<app>/          repo terpisah, diabaikan .gitignore
 skills/              skill khusus project
 .gitignore
@@ -67,12 +68,12 @@ CLI menanyakan agent yang dipasangi; tambahkan `-a claude-code` untuk langsung m
 
 ## Cara Pakai
 
-Semua skill dijalankan manual dengan mengetik namanya, misalnya `/project-setup`. Setiap skill mengecek Artefak hulunya dan berhenti jika belum ada.
+Semua skill dijalankan manual dengan mengetik namanya, misalnya `/project-setup`. Setiap skill mengecek Artefak hulunya dan berhenti jika belum ada. Artefak hulu yang masih `draft` hanya memberi peringatan, tidak menghentikan skill.
 
 1. **Siapa pun**, di folder project baru: `/project-setup`.
 2. **PM**: `/project-grilling`, lalu `/project-prd` di percakapan yang sama. PRD disusun dari rekap grilling, jadi jangan membuka percakapan baru di antara keduanya.
-3. **PM/BA**: `/project-fsd`, setelah PRD berstatus `approved`. Boleh dilanjutkan di percakapan baru; skill melanjutkan dari fitur yang belum ditulis.
-4. **Tech lead**: `/project-architecture`, setelah FSD berstatus `approved`, lalu `/project-contract`. Setiap file diusulkan agent dan dikonfirmasi tech lead.
+3. **PM/BA**: `/project-fsd`, setelah PRD ditulis. Setiap fitur dipecah jadi Sub-Fitur. Boleh dilanjutkan di percakapan baru; skill melanjutkan dari fitur yang belum ditulis.
+4. **Tech lead**: `/project-architecture`, setelah FSD ditulis, lalu `/project-contract`. Setiap file diusulkan agent dan dikonfirmasi tech lead.
 5. **PM**: `/project-task`, setelah contract dikonfirmasi. Tiket diusulkan per fitur dan dikonfirmasi PM. Jalankan lagi setelah PRD atau FSD berubah.
 
 ## Lisensi

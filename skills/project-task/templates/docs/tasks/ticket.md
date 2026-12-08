@@ -1,14 +1,16 @@
-# {{dev/f-01-02}} {{judul Tiket}}
+# {{dev/f-01-02-api-01}} {{judul Tiket}}
 
+- **ID Project:** {{ID Project dari `docs/project.md`}}
+- **Project:** {{nama project}}
 - **Divisi:** {{divisi}}
 - **Status:** todo
 - **Aplikasi:** {{folder di `apps/`, misalnya `api`}}
-- **Rujukan:** {{F-01, BR-003, ADR-0002}}
+- **Rujukan:** {{F-01.02, BR-003, ADR-0002}}
 - **Operasi Kontrak:** {{<service>: <operationId>, dipisah koma, atau "Tidak ada."}}
-- **Diblokir oleh:** {{dev/f-01-01, atau "Tidak ada."}}
-- **Penanggung Jawab:** {{nama, atau "Belum ada."}}
+- **Diblokir oleh:** {{dev/f-01-01-api-01, atau "Tidak ada."}}
+- **Penanggung Jawab:**
 
-Arti kode `F-NN`, `BR-NNN`, `ADR-NNNN`, ID Tiket, dan Status: lihat `## Arti Kode` di `docs/tasks.md`.
+Arti kode `F-NN`, `F-NN.NN`, `BR-NNN`, `ADR-NNNN`, ID Tiket, dan Status: lihat `## Arti Kode` di `docs/tasks.md`.
 
 ## Tujuan
 

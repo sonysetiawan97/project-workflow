@@ -28,33 +28,45 @@
 
 {{apa yang dicapai aktor dengan fitur ini.}}
 
-#### Alur Pengguna
+#### Daftar Sub-Fitur
+
+| ID | Nama | Deskripsi |
+|---|---|---|
+| {{F-01.01}} | {{nama sub-fitur}} | {{1-2 kalimat}} |
+
+#### {{F-01.01}} {{nama sub-fitur}}
+
+##### Deskripsi
+
+{{1 paragraf: apa yang dilakukan aktor dan batas cakupan sub-fitur ini.}}
+
+##### Alur Pengguna
 
 {{langkah bernomor, jalur utama.}}
 
-#### Aturan Bisnis
+##### Aturan Bisnis
 
 - **{{BR-001}}**: {{aturan; nomor BR global di seluruh dokumen.}}
 
-#### Field dan Validasi
+##### Field dan Validasi
 
 | Field | Tipe | Wajib | Aturan | Pesan Error |
 |---|---|---|---|---|
 | {{field}} | {{tipe}} | {{ya atau tidak}} | {{aturan}} | {{pesan}} |
 
-#### State dan Transisi
+##### State dan Transisi
 
 {{status entity, transisi yang boleh, dan siapa yang boleh memicunya.}}
 
-#### Edge Case dan Error
+##### Edge Case dan Error
 
 {{kondisi tidak normal dan perilaku sistem.}}
 
-#### Kriteria Penerimaan
+##### Kriteria Penerimaan
 
 - **Dengan** {{kondisi awal}} **Ketika** {{aksi}} **Maka** {{hasil}}
 
-#### Catatan UI
+##### Catatan UI
 
 {{layar terkait dan catatan tampilan, atau "Tidak ada."}}
 

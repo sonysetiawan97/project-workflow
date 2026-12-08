@@ -11,6 +11,14 @@ Kumpulan skill yang membangun project dari nol sampai Tiket siap dikerjakan, den
 Repo aplikasi yang dibangun dengan workflow ini, berisi `architectures/`, `contracts/`, `skills/`, `docs/`, dan `apps/`.
 _Hindari_: Repo, aplikasi
 
+**ID Project**:
+UUID v4 yang dibuat sekali oleh `project-setup` dan disimpan di `docs/project.md`; tidak pernah berubah.
+_Hindari_: Project key, kode project
+
+**Peserta**:
+Anggota tim sebuah Project, dicatat per email di `docs/project.md`; Role dan Divisi boleh kosong.
+_Hindari_: Member, anggota, user
+
 **Artefak**:
 Dokumen yang ditulis sebuah skill ke dalam Project, misalnya PRD, FSD, ADR, atau Tiket.
 _Hindari_: Output, file, dokumen hasil
@@ -32,20 +40,28 @@ Kelompok kerja yang mengerjakan Tiket secara paralel; default `dev`, `qc`, `ui-u
 _Hindari_: Tim, departemen
 
 **Fitur**:
-Kemampuan produk yang didaftarkan di PRD dengan ID `F-01`.
+Kemampuan produk yang didaftarkan di PRD dengan ID `F-01`; `F-00` dicadangkan untuk Fondasi.
 _Hindari_: Modul, feature
+
+**Fondasi**:
+Fitur cadangan `F-00` berisi pekerjaan teknis yang dibutuhkan banyak Fitur, misalnya migration awal; Sub-Fitur-nya didaftarkan di `architectures/overview.md`, bukan di PRD.
+_Hindari_: Groundwork, setup, init
+
+**Sub-Fitur**:
+Bagian dari sebuah Fitur dengan ID `F-01.01`, dispesifikasikan di FSD, atau di `architectures/overview.md` untuk Fondasi; setiap Fitur punya minimal satu.
+_Hindari_: Sub-feat, sub-modul, child feature
 
 **Aturan Bisnis**:
 Aturan perilaku sistem di FSD dengan ID global `BR-001`.
 _Hindari_: Business rule, rule
 
 **Tiket**:
-Satu unit kerja kecil satu Divisi untuk satu Fitur dan satu Aplikasi, disimpan di `docs/tasks/<divisi>/f-NN-NN-<slug>.md` dan dirujuk `<divisi>/f-NN-NN`.
-_Hindari_: Issue, task
+Satu unit kerja kecil satu Divisi untuk satu Sub-Fitur dan satu Aplikasi, disimpan di `docs/tasks/<divisi>/f-NN-NN-<app>-NN-<slug>.md` dan dirujuk `<divisi>/f-NN-NN-<app>-NN`, misalnya `dev/f-01-02-api-01`.
+_Hindari_: Issue, task, sub-task
 
 **Daftar Task**:
 `docs/tasks.md`, overview PM berisi arti kode rujukan dan tabel semua Tiket dengan Status yang disalin dari file Tiket.
-_Hindari_: Tracker, backlog
+_Hindari_: Tracker, backlog, task utama
 
 **Contract**:
 Spesifikasi OpenAPI antar-app di `contracts/` yang wajib diikuti kode.
