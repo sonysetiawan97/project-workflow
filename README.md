@@ -24,6 +24,7 @@ architectures/       overview.md, domain-model.md, data-model.md, stack.md
   adr/               README.md (template ADR), 0001-<slug>.md, ...
 contracts/           README.md, http/<service>.openapi.yaml
 docs/
+  project.md         ID Project, nama, deskripsi, Peserta
   prd.md
   fsd.md
   tasks.md           Daftar Task: arti kode dan tabel semua Tiket

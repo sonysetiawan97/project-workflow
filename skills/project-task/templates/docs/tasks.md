@@ -2,6 +2,13 @@
 
 Overview semua Tiket. File Tiket adalah sumber kebenaran: kolom `Status` di sini disalin dari field `Status` file Tiket. Yang mengubah `Status` sebuah Tiket juga mengubah kolom `Status` Tiket itu di sini, di edit yang sama. Tiket siap dikerjakan jika semua Tiket di `Diblokir oleh` berstatus `done`. Komentar Tiket ditambahkan di bawah `## Komentar` file Tiket, terbaru paling bawah, diawali tanggal `YYYY-MM-DD`.
 
+## Project
+
+- **ID Project:** {{ID Project dari `docs/project.md`}}
+- **Nama:** {{nama project}}
+- **Deskripsi:** {{deskripsi project}}
+- **Peserta:** {{email Peserta, dipisah koma}}
+
 ## Arti Kode
 
 | Kode | Arti | Sumber |

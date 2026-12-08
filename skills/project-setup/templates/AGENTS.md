@@ -7,6 +7,7 @@
 | Path | Isi | Ditulis oleh |
 |---|---|---|
 | `glossary.md` | bahasa domain project; template di header file | skill yang sedang berjalan |
+| `docs/project.md` | ID Project, nama, deskripsi, Peserta | `project-setup` |
 | `docs/prd.md` | PRD | `project-prd` |
 | `docs/fsd.md` | FSD | `project-fsd` |
 | `architectures/` | model domain, sistem, data, stack | `project-architecture` |

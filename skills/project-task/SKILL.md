@@ -20,7 +20,7 @@ The agent proposes, the PM decides. Each sub-feature, from the FSD and from the 
 | `docs/tasks.md` | `templates/docs/tasks.md` |
 | `docs/tasks/<division>/f-NN-NN-<app>-NN-<slug>.md` | `templates/docs/tasks/ticket.md` |
 
-Both templates belong to this skill; `project-setup` does not copy them, so `docs/tasks.md` does not exist before this skill runs. Follow each template exactly: same headings, same fields, same order, nothing added. A field or section with no answer holds the sentence its placeholder names ("Tidak ada.", "Belum ada.").
+Both templates belong to this skill; `project-setup` does not copy them, so `docs/tasks.md` does not exist before this skill runs. Follow each template exactly: same headings, same fields, same order, nothing added. A field or section with no answer holds the sentence its placeholder names ("Tidak ada."); `Penanggung Jawab` is the exception and stays empty.
 
 ## Tickets
 
@@ -32,11 +32,13 @@ Both templates belong to this skill; `project-setup` does not copy them, so `doc
 | Last `NN` | two digits from `01`, the Ticket's order within its sub-feature, app and division; blockers first |
 | `<slug>` | lowercase kebab-case from the title |
 | ID | `<division>/f-NN-NN-<app>-NN`, e.g. `dev/f-01-02-api-01`; never renumbered or reused. A new Ticket takes the highest last number for its sub-feature, app and division plus one |
+| `ID Project`, `Project` | `ID Project` and the name from `docs/project.md` |
 | `Status` | `todo`, `in-progress`, `blocked`, `review`, `done`; a new Ticket is `todo` |
 | `Aplikasi` | one folder under `apps/`, as listed in `architectures/overview.md` |
 | `Rujukan` | the `F-NN.NN`, every `BR-NNN` the Ticket enforces, and any `ADR-NNNN` that constrains it |
 | `Operasi Kontrak` | `<service>: <operationId>` for each operation in `contracts/http/<service>.openapi.yaml` the Ticket implements or calls; `<service>: <METHOD> <path>` when the operation has no `operationId`; "Tidak ada." when none |
 | `Diblokir oleh` | IDs of the Tickets that must be `done` first, from any division; no cycles |
+| `Penanggung Jawab` | optional, empty by default; when filled, one email from `Peserta` in `docs/project.md`. Another value gets a warning, not a stop |
 
 Size: one Aplikasi, done in one working day or less. Every `Kriteria Penerimaan` line names the `BR-NNN` it checks, and the operation it uses when there is one. A Ticket that spans two apps or more than a day is split. Groundwork several features need (a migration, an auth middleware) belongs to its `Fondasi` sub-feature; the Tickets that need it list its Ticket in `Diblokir oleh`. Groundwork with no `Fondasi` row needs a change to `architectures/`.
 
@@ -47,8 +49,9 @@ The Ticket file is the source of truth for `Status`. Whoever changes a Ticket's 
 ### 1. Check
 
 - `glossary.md` exists. If absent, stop and tell the user to run `project-setup`.
+- `docs/project.md` exists. If absent, stop and tell the user to run `project-setup`.
 - `contracts/README.md` exists. If absent, stop and tell the user to run `project-contract`.
-- Read `glossary.md`, every ADR in `architectures/adr/` (the `NNNN-<slug>.md` files; `README.md` holds the template, not an ADR), `docs/prd.md`, `docs/fsd.md`, the four files in `architectures/`, everything in `contracts/`, and, if they exist, `docs/tasks.md` and every Ticket file under `docs/tasks/`.
+- Read `docs/project.md`, `glossary.md`, every ADR in `architectures/adr/` (the `NNNN-<slug>.md` files; `README.md` holds the template, not an ADR), `docs/prd.md`, `docs/fsd.md`, the four files in `architectures/`, everything in `contracts/`, and, if they exist, `docs/tasks.md` and every Ticket file under `docs/tasks/`.
 - List the divisions: the folders under `docs/tasks/`. If `docs/tasks/dev/` is absent, it is created in step 3.
 - List the `Riwayat Perubahan` lines in `docs/prd.md` and `docs/fsd.md` dated after the newest `Tanggal` in `contracts/README.md`. If any exist, the contract may not reflect them: show them and ask the PM, recommended answer first, whether to stop so the tech lead runs `project-architecture` and `project-contract` first, or to continue and leave `Operasi Kontrak` for the affected Tickets as "Tidak ada." with the reason in `Catatan`.
 - Compare the sources with the existing `dev` Tickets:
@@ -77,7 +80,7 @@ Done per feature when the PM confirms its Tickets and they are written. Done for
 
 ### 3. Index
 
-Write `docs/tasks.md` from its template, replacing the whole file: `## Arti Kode` as in the template, then one `## <division>` section per folder under `docs/tasks/`, in folder-name order. Each section's table has one row per Ticket file in that folder, in ID order, every cell copied from the Ticket file, `Status` included. A division with no Tickets holds the sentence "Belum ada Tiket." instead of a table. Remove `.gitkeep` from `docs/tasks/dev/` once it holds a Ticket.
+Write `docs/tasks.md` from its template, replacing the whole file: `## Project` copied from `docs/project.md` (`Peserta` as one comma-separated line of emails), `## Arti Kode` as in the template, then one `## <division>` section per folder under `docs/tasks/`, in folder-name order. Each section's table has one row per Ticket file in that folder, in ID order, every cell copied from the Ticket file, `Status` included. A division with no Tickets holds the sentence "Belum ada Tiket." instead of a table. Remove `.gitkeep` from `docs/tasks/dev/` once it holds a Ticket.
 
 Then give the PM the path `docs/tasks.md` and the number of Tickets per feature, and ask the PM to confirm. The confirmation lives in this session; `docs/tasks.md` has no `Status` field.
 

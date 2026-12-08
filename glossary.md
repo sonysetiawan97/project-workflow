@@ -11,6 +11,14 @@ Kumpulan skill yang membangun project dari nol sampai Tiket siap dikerjakan, den
 Repo aplikasi yang dibangun dengan workflow ini, berisi `architectures/`, `contracts/`, `skills/`, `docs/`, dan `apps/`.
 _Hindari_: Repo, aplikasi
 
+**ID Project**:
+UUID v4 yang dibuat sekali oleh `project-setup` dan disimpan di `docs/project.md`; tidak pernah berubah.
+_Hindari_: Project key, kode project
+
+**Peserta**:
+Anggota tim sebuah Project, dicatat per email di `docs/project.md`; Role dan Divisi boleh kosong.
+_Hindari_: Member, anggota, user
+
 **Artefak**:
 Dokumen yang ditulis sebuah skill ke dalam Project, misalnya PRD, FSD, ADR, atau Tiket.
 _Hindari_: Output, file, dokumen hasil
@@ -49,11 +57,11 @@ _Hindari_: Business rule, rule
 
 **Tiket**:
 Satu unit kerja kecil satu Divisi untuk satu Sub-Fitur dan satu Aplikasi, disimpan di `docs/tasks/<divisi>/f-NN-NN-<app>-NN-<slug>.md` dan dirujuk `<divisi>/f-NN-NN-<app>-NN`, misalnya `dev/f-01-02-api-01`.
-_Hindari_: Issue, task
+_Hindari_: Issue, task, sub-task
 
 **Daftar Task**:
 `docs/tasks.md`, overview PM berisi arti kode rujukan dan tabel semua Tiket dengan Status yang disalin dari file Tiket.
-_Hindari_: Tracker, backlog
+_Hindari_: Tracker, backlog, task utama
 
 **Contract**:
 Spesifikasi OpenAPI antar-app di `contracts/` yang wajib diikuti kode.
