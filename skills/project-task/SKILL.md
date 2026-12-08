@@ -38,7 +38,7 @@ Both templates belong to this skill; `project-setup` does not copy them, so `doc
 | `Rujukan` | the `F-NN.NN`, every `BR-NNN` the Ticket enforces, and any `ADR-NNNN` that constrains it |
 | `Operasi Kontrak` | `<service>: <operationId>` for each operation in `contracts/http/<service>.openapi.yaml` the Ticket implements or calls; `<service>: <METHOD> <path>` when the operation has no `operationId`; "Tidak ada." when none |
 | `Diblokir oleh` | IDs of the Tickets that must be `done` first, from any division; no cycles |
-| `Penanggung Jawab` | optional, empty by default; when filled, one email from `Peserta` in `docs/project.md`. Another value gets a warning, not a stop |
+| `Penanggung Jawab` | written empty; whoever picks up the Ticket fills it by hand, in any form. This skill neither fills nor checks it |
 
 Size: one Aplikasi, done in one working day or less. Every `Kriteria Penerimaan` line names the `BR-NNN` it checks, and the operation it uses when there is one. A Ticket that spans two apps or more than a day is split. Groundwork several features need (a migration, an auth middleware) belongs to its `Fondasi` sub-feature; the Tickets that need it list its Ticket in `Diblokir oleh`. Groundwork with no `Fondasi` row needs a change to `architectures/`.
 
