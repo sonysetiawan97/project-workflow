@@ -6,7 +6,7 @@ Skill khusus project ini: pengetahuan yang hanya berlaku di sini, misalnya cara 
 
 - Satu folder per skill: `skills/<nama-skill>/SKILL.md`, datar tanpa subfolder kategori.
 - `<nama-skill>` huruf kecil kebab-case.
-- Prefix `project-` milik skill workflow global; skill di sini memakai nama lain.
+- Prefix `project-` milik skill workflow. `project-commit` adalah skill bawaan yang disalin `project-setup` ke sini; skill buatan tim memakai nama lain.
 - Claude Code membaca folder ini lewat `.claude/skills`, agent lain lewat `.agents/skills`. Keduanya symlink ke `skills/`.
 
 ## Kapan Dipecah

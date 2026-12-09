@@ -1,6 +1,6 @@
 ---
 name: project-setup
-description: Scaffold a new project's skeleton (folders, AGENTS.md, CLAUDE.md, glossary.md, docs/project.md with the project ID and participants, .gitignore, the ADR template, the division folders, the skills symlinks) and run git init. Run once per project, before project-grilling.
+description: Scaffold a new project's skeleton (folders, AGENTS.md, CLAUDE.md, glossary.md, docs/project.md with the project ID and participants, .gitignore, the ADR template, the division folders, the built-in project-commit skill, the skills symlinks) and run git init. Run once per project, before project-grilling.
 disable-model-invocation: true
 ---
 
@@ -24,6 +24,7 @@ Scaffold the skeleton every other `project-*` skill assumes, by copying the temp
 | `architectures/adr/README.md` | `templates/architectures/adr/README.md` |
 | `docs/tasks/<division>/.gitkeep` | empty, one per division |
 | `skills/README.md` | `templates/skills/README.md` |
+| `skills/project-commit/` | `templates/skills/project-commit/`, the whole folder |
 | `contracts/.gitkeep` | empty |
 | `apps/.gitkeep` | empty |
 | `.gitignore` | `templates/.gitignore` |
@@ -33,6 +34,8 @@ Scaffold the skeleton every other `project-*` skill assumes, by copying the temp
 Create only these paths. `docs/prd.md`, `docs/fsd.md`, `architectures/*.md`, `contracts/*`, `docs/tasks.md` and the Tickets in `docs/tasks/<division>/` belong to their owner skills: each downstream skill checks that its upstream artifact exists, so an absent file is the honest signal that the step has not run.
 
 The two shared templates (`glossary.md`, `architectures/adr/README.md`) are the single source of truth for those formats inside the project. Every other skill reads them from the project.
+
+`skills/project-commit/` is a built-in Project skill: it lives only in the project, not as a global skill, so the team runs it as `/project-commit` and may adapt it per project. Copy it as it is: its `{{...}}` are placeholders of its commit template, not setup tokens.
 
 ## Process
 
@@ -76,6 +79,7 @@ Record the state of each chosen division's `docs/tasks/<division>/.gitkeep`. Sho
 ### 5. Verify
 
 - `readlink .claude/skills .agents/skills` both print `../skills`.
+- `test -f skills/project-commit/SKILL.md && test -f skills/project-commit/templates/commit-message.txt` succeeds.
 - `grep -rnE '\{\{[A-Z_]+\}\}' AGENTS.md glossary.md docs/project.md architectures/` prints nothing.
 - `grep -E '^- \*\*ID Project:\*\* [0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$' docs/project.md` prints one line.
 - `grep -xF 'apps/*' .gitignore` and `grep -xF '!apps/.gitkeep' .gitignore` each print one line.

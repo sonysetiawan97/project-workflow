@@ -13,7 +13,7 @@ Kumpulan skill untuk membangun project dari nol: skeleton, grilling PM, PRD, FSD
 | 5 | `project-architecture` | tech lead | `architectures/`, ADR teknis | tersedia |
 | 6 | `project-contract` | tech lead | `contracts/` | tersedia |
 | 7 | `project-task` | PM | `docs/tasks.md`, Tiket di `docs/tasks/dev/` | tersedia |
-| - | `project-commit` | siapa pun | commit di repo Project dengan ID Tiket | tersedia |
+| - | `project-commit` | siapa pun | commit di repo Project dengan ID Tiket | skill bawaan Project, disalin `project-setup` |
 
 ## Struktur Project yang Dihasilkan
 
@@ -31,7 +31,7 @@ docs/
   tasks.md           Daftar Task: identitas project, arti kode, dan tabel semua Tiket
   tasks/             <divisi>/f-NN-NN-<app>-NN-<slug>.md
 apps/<app>/          repo terpisah, diabaikan .gitignore
-skills/              skill khusus project
+skills/              skill khusus project, termasuk project-commit
 .gitignore
 .claude/skills  ->  ../skills
 .agents/skills  ->  ../skills
@@ -56,7 +56,7 @@ skills/              skill khusus project
 
 ## Install
 
-Pasang kedelapan skill di level user lewat [`skills`](https://www.npmjs.com/package/skills):
+Pasang ketujuh skill di level user lewat [`skills`](https://www.npmjs.com/package/skills):
 
 ```sh
 npx skills add sonysetiawan97/project-workflow -g --skill '*'
@@ -65,18 +65,18 @@ npx skills add sonysetiawan97/project-workflow -g --skill '*'
 CLI menanyakan agent yang dipasangi; tambahkan `-a claude-code` untuk langsung memilih Claude Code.
 
 - Update ke versi terbaru: `npx skills update -g`.
-- Uninstall: `npx skills remove -g --skill project-setup project-grilling project-prd project-fsd project-architecture project-contract project-task project-commit`.
+- Uninstall: `npx skills remove -g --skill project-setup project-grilling project-prd project-fsd project-architecture project-contract project-task`.
 
 ## Cara Pakai
 
 Semua skill dijalankan manual dengan mengetik namanya, misalnya `/project-setup`. Setiap skill mengecek Artefak hulunya dan berhenti jika belum ada. Artefak hulu yang masih `draft` hanya memberi peringatan, tidak menghentikan skill.
 
-1. **Siapa pun**, di folder project baru: `/project-setup`. Skill menanyakan nama, deskripsi, email Peserta, dan Divisi, lalu membuat ID Project. Jalankan lagi untuk mengubah Peserta.
+1. **Siapa pun**, di folder project baru: `/project-setup`. Skill menanyakan nama, deskripsi, email Peserta, dan Divisi, lalu membuat ID Project dan menyalin `project-commit` ke `skills/`. Jalankan lagi untuk mengubah Peserta.
 2. **PM**: `/project-grilling`, lalu `/project-prd` di percakapan yang sama. PRD disusun dari rekap grilling, jadi jangan membuka percakapan baru di antara keduanya.
 3. **PM/BA**: `/project-fsd`, setelah PRD ditulis. Setiap fitur dipecah jadi Sub-Fitur. Boleh dilanjutkan di percakapan baru; skill melanjutkan dari fitur yang belum ditulis.
 4. **Tech lead**: `/project-architecture`, setelah FSD ditulis, lalu `/project-contract`. Setiap file diusulkan agent dan dikonfirmasi tech lead. Pekerjaan fondasi (misalnya init migration) dicatat sebagai Fitur `F-00` di `architectures/overview.md`.
 5. **PM**: `/project-task`, setelah contract dikonfirmasi. Tiket diusulkan per Sub-Fitur dan per app, lalu dikonfirmasi PM. Jalankan lagi setelah PRD atau FSD berubah.
-6. **Siapa pun**, kapan saja ada perubahan di repo Project: `/project-commit`. Skill menanyakan Tiket yang selesai, mengubah Status-nya jadi `review`, lalu commit dengan trailer `Tiket:` dan `ID-Project:`. Cari commit sebuah Tiket dengan `git log --grep='Tiket: dev/f-01-02-api-01'`. Skill tidak push dan tidak menyentuh repo di `apps/`.
+6. **Siapa pun**, kapan saja ada perubahan di repo Project: `/project-commit`, skill bawaan di `skills/` Project, tidak di-install global. Skill menanyakan Tiket yang selesai, mengubah Status-nya jadi `review`, lalu commit dengan trailer `Tiket:` dan `ID-Project:`. Cari commit sebuah Tiket dengan `git log --grep='Tiket: dev/f-01-02-api-01'`. Skill tidak push dan tidak menyentuh repo di `apps/`.
 
 ## Lisensi
 

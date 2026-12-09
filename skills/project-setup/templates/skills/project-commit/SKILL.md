@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Project commit
 
-Commit the changes in the Project repo, never in `apps/<app>/`: each app has its own repo (ADR-0014). The message follows the template, so every commit names the Tickets it finishes and the Project it belongs to, and `git log --grep` finds them later. A commit with no Ticket is allowed, for example after `project-prd`.
+Commit the changes in the Project repo, never in `apps/<app>/`: each app has its own repo. The message follows the template, so every commit names the Tickets it finishes and the Project it belongs to, and `git log --grep` finds them later. A commit with no Ticket is allowed, for example after `project-prd`.
 
 ## Language
 

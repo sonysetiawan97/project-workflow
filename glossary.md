@@ -76,7 +76,7 @@ Role yang memutuskan isi sebuah ADR.
 _Hindari_: Decider
 
 **Skill Workflow**:
-Skill `project-*` dari repo ini, di-install global oleh setiap anggota tim.
+Skill `project-*` dari repo ini, di-install global oleh setiap anggota tim, kecuali `project-commit` yang disalin `project-setup` ke `skills/` Project.
 _Hindari_: Skill global
 
 **Skill Project**:

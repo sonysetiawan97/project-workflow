@@ -16,7 +16,7 @@
 | `docs/tasks.md` | Daftar Task: arti kode rujukan dan tabel semua Tiket | `project-task` |
 | `docs/tasks/<divisi>/` | Tiket per divisi, `f-NN-NN-<app>-NN-<slug>.md` | `project-task` |
 | `apps/<app>/` | kode aplikasi | divisi dev |
-| `skills/` | skill khusus project; aturan di `skills/README.md` | tim |
+| `skills/` | skill khusus project, termasuk skill bawaan `project-commit`; aturan di `skills/README.md` | tim; `project-commit` disalin `project-setup` |
 
 ## Aturan
 
