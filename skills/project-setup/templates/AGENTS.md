@@ -38,6 +38,8 @@
 5. `project-contract`: tech lead, menulis `contracts/`.
 6. `project-task`: PM, menulis `docs/tasks.md` dan Tiket di `docs/tasks/dev/`.
 
+Commit di repo Project memakai `project-commit`: Tiket yang selesai menjadi `review`, dan ID Tiket ditulis di trailer `Tiket:`.
+
 ## Commands
 
 Belum ada. Diisi setelah app pertama ada di `apps/`.
