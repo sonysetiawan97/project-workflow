@@ -1,9 +1,10 @@
 # 01 — Run pertama: Test Case dan Daftar Test Case dari Project baru
 
 - **Tanggal:** 2026-12-15
-- **Status:** ready
+- **Status:** done
 - **Diblokir oleh:** Tidak ada — bisa langsung dimulai
 - **Sumber:** `docs/spec/project-test-case.md`, `docs/prd.md`, ADR-0022
+- **Selesai:** 2026-12-15 · /Volumes/workspace/ss/skills/project-workflow@uncommitted
 
 ## Yang Dibangun
 
