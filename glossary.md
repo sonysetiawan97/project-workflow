@@ -63,6 +63,18 @@ _Hindari_: Issue, task, sub-task
 `docs/tasks.md`, overview PM berisi arti kode rujukan dan tabel semua Tiket dengan Status yang disalin dari file Tiket.
 _Hindari_: Tracker, backlog, task utama
 
+**Test Case**:
+Spesifikasi satu uji yang bisa dijalankan, berisi prasyarat, langkah, data, dan hasil yang diharapkan, yang diturunkan dari FSD dan dipetakan ke Aturan Bisnis.
+_Hindari_: Skenario, scenario, kasus uji, test scenario
+
+**Prioritas Test Case**:
+Urgensi menjalankan sebuah Test Case: `P1` alur utama dan Aturan Bisnis Fitur `must`, `P2` uji negatif dan edge case Fitur `must` serta alur utama Fitur `should`, `P3` sisanya.
+_Hindari_: Prioritas (tanpa keterangan), severity
+
+**Daftar Test Case**:
+`docs/test-cases.md`, indeks berisi Test Data Global, Coverage per Sub-Fitur, dan tabel semua Test Case dengan Status yang disalin dari file detail.
+_Hindari_: Test plan, test suite, traceability matrix
+
 **Contract**:
 Spesifikasi OpenAPI antar-app di `contracts/` yang wajib diikuti kode.
 _Hindari_: Kontrak, API spec
