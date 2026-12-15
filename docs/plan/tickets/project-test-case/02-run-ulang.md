@@ -1,9 +1,10 @@
 # 02 — Run ulang: Test Case basi dan Test Data Global yang dipertahankan
 
 - **Tanggal:** 2026-12-15
-- **Status:** ready
+- **Status:** done (unverified: run ulang di Project contoh, perlu sesi interaktif)
 - **Diblokir oleh:** 01 — Run pertama
 - **Sumber:** `docs/spec/project-test-case.md`, `docs/prd.md`, ADR-0022
+- **Selesai:** 2026-12-15 · /Volumes/workspace/ss/skills/project-workflow@uncommitted
 
 ## Yang Dibangun
 

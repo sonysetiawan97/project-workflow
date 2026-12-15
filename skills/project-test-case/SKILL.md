@@ -52,7 +52,7 @@ Test Cases are never deleted. Every non-`F-00` sub-feature has at least one non-
 - Read `docs/project.md`, `glossary.md`, every ADR in `architectures/adr/` (the `NNNN-<slug>.md` files; `README.md` holds the template), `docs/fsd.md`, `docs/prd.md` (for feature priority), `docs/tasks.md` and the `dev` Ticket files, and, if they exist, `docs/test-cases.md` and every file under `docs/test-cases/`.
 - Compare the FSD with the existing Test Cases:
   - A sub-feature (not `F-00.NN`) with no non-`revoked` Test Case, or a `BR-NNN` that no non-`revoked` Test Case cites, is **uncovered**.
-  - A Test Case is **stale** when (a) a `Riwayat Perubahan` line in `docs/fsd.md` is dated after the file's last change, or (b) comparing content shows its `BR-NNN` is gone or changed, its quoted edge case or `Kriteria Penerimaan` no longer matches, or its sub-feature left the FSD.
+  - A Test Case is **stale** when (a) a `Riwayat Perubahan` line in `docs/fsd.md` is dated after the file's last change (`git log -1 --format=%cs -- <file>`; the date of the last `Catatan` or edit if the Project is not in git), or (b) comparing content shows its `BR-NNN` is gone or changed, its quoted edge case or `Kriteria Penerimaan` no longer matches, or its sub-feature left the FSD.
 
 Done when the uncovered sub-features and rules and the stale Test Cases are known. The **queue** is every sub-feature with something uncovered or stale: must features first, then should, then could, PRD order within each priority. `F-00` is skipped.
 
@@ -68,7 +68,7 @@ Stale Test Cases:
 
 - `draft`: change the block in place to match the FSD; the ID stays.
 - `ready`: leave the content as it is, set `Status` to `revoked`, write the change as a new Test Case, and fill `Catatan` as in the table above.
-- `BR-NNN` or sub-feature left the FSD: set `Status` to `revoked`, whatever it was, and fill `Catatan`; keep the file.
+- `BR-NNN` or sub-feature left the FSD: set `Status` to `revoked`, whatever it was, and fill `Catatan` with the date and reason, and a replacement ID only if one is written; keep the file.
 
 The Test Cases need a change to the FSD (an edge case whose behavior is not stated): stop. Keep the files already written, run step 3 for them, and tell the user to run `project-fsd`, then run `project-test-case` again to resume. A domain term that settles goes into `glossary.md`, following the template in its header comment. The definition says what the term is, not what it does.
 
