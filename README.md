@@ -76,7 +76,7 @@ Semua skill dijalankan manual dengan mengetik namanya, misalnya `/project-setup`
 3. **PM/BA**: `/project-fsd`, setelah PRD ditulis. Setiap fitur dipecah jadi Sub-Fitur. Boleh dilanjutkan di percakapan baru; skill melanjutkan dari fitur yang belum ditulis.
 4. **Tech lead**: `/project-architecture`, setelah FSD ditulis, lalu `/project-contract`. Setiap file diusulkan agent dan dikonfirmasi tech lead. Pekerjaan fondasi (misalnya init migration) dicatat sebagai Fitur `F-00` di `architectures/overview.md`.
 5. **PM**: `/project-task`, setelah contract dikonfirmasi. Tiket diusulkan per Sub-Fitur dan per app, lalu dikonfirmasi PM. Jalankan lagi setelah PRD atau FSD berubah.
-6. **Siapa pun**, kapan saja ada perubahan di repo Project: `/project-commit`, skill bawaan di `skills/` Project, tidak di-install global. Skill menanyakan Tiket yang selesai, mengubah Status-nya jadi `review`, lalu commit dengan trailer `Tiket:` dan `ID-Project:`. Cari commit sebuah Tiket dengan `git log --grep='Tiket: dev/f-01-02-api-01'`. Skill tidak push dan tidak menyentuh repo di `apps/`.
+6. **Siapa pun**, kapan saja ada perubahan di repo Project: `/project-commit`, skill bawaan di `skills/` Project, tidak di-install global. Skill menanyakan Tiket yang selesai, mengubah Status-nya jadi `review`, lalu commit dengan trailer `Tiket:` dan `ID-Project:`, plus `Co-Authored-By:` berisi nama model bila AI ikut mengerjakan. Cari commit sebuah Tiket dengan `git log --grep='Tiket: dev/f-01-02-api-01'`. Skill tidak push dan tidak menyentuh repo di `apps/`.
 
 ## Lisensi
 

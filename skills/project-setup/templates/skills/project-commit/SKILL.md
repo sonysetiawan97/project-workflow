@@ -1,6 +1,6 @@
 ---
 name: project-commit
-description: Commit the work in the Project repo with a message from the template, carrying the Ticket IDs and the Project ID as git trailers, and move each finished Ticket to review. Run whenever work in the Project repo is ready to commit.
+description: Commit the work in the Project repo with a message from the template, carrying the Ticket IDs, the Project ID and, when AI wrote the work, the AI model as git trailers, and move each finished Ticket to review. Run whenever work in the Project repo is ready to commit.
 disable-model-invocation: true
 ---
 
@@ -10,7 +10,7 @@ Commit the changes in the Project repo, never in `apps/<app>/`: each app has its
 
 ## Language
 
-- Talk to the user in Indonesian. The commit message is in Indonesian, except the type (`feat`, `fix`, ...), the trailer keys and the IDs.
+- Talk to the user in Indonesian. The commit message is in Indonesian, except the type (`feat`, `fix`, ...), the trailer keys, the IDs and the model name.
 - Use the terms in `glossary.md`.
 
 ## Template
@@ -29,8 +29,9 @@ Follow the template exactly: same lines, same order, nothing added.
 | `isi` | why the change was made, wrapped at 72 characters; cite `BR-NNN` and `ADR-NNNN` where they apply |
 | `Tiket:` | one line per Ticket this commit finishes, its full ID, e.g. `Tiket: dev/f-01-02-api-01`; no line when there is none |
 | `ID-Project:` | `ID Project` from `docs/project.md`; always present |
+| `Co-Authored-By:` | only when an AI agent wrote or changed any committed file, including you in this session: the exact name of the model that did, then its provider's noreply email, e.g. `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`; one line per model; no line when no AI wrote the work |
 
-The trailer keys are `Tiket` and `ID-Project`, with no space, so `git interpret-trailers --parse` reads them.
+The trailer keys are `Tiket`, `ID-Project` and `Co-Authored-By`, with no space, so `git interpret-trailers --parse` reads them.
 
 ## Process
 
@@ -53,7 +54,7 @@ Done when every named Ticket is `review` in its file and in `docs/tasks.md`.
 
 ### 3. Message
 
-Write the message from the template. Show the user the message and the list of files to commit, then apply corrections until the user confirms both. Leave out any file the user excludes, and warn before including a file that looks like a secret (`.env`, keys, credentials).
+Write the message from the template. Name your own model exactly as your system information gives it; never guess a version. Show the user the message and the list of files to commit, then apply corrections until the user confirms both. Leave out any file the user excludes, and warn before including a file that looks like a secret (`.env`, keys, credentials).
 
 Done when the user confirms, and no `{{` remains in the message.
 
