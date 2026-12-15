@@ -13,6 +13,7 @@ Kumpulan skill untuk membangun project dari nol: skeleton, grilling PM, PRD, FSD
 | 5 | `project-architecture` | tech lead | `architectures/`, ADR teknis | tersedia |
 | 6 | `project-contract` | tech lead | `contracts/` | tersedia |
 | 7 | `project-task` | PM | `docs/tasks.md`, Tiket di `docs/tasks/dev/` | tersedia |
+| 8 | `project-test-case` | siapa pun | `docs/test-cases.md`, `docs/test-cases/` | tersedia |
 | - | `project-commit` | siapa pun | commit di repo Project dengan ID Tiket | skill bawaan Project, disalin `project-setup` |
 
 ## Struktur Project yang Dihasilkan
@@ -30,6 +31,8 @@ docs/
   fsd.md
   tasks.md           Daftar Task: identitas project, arti kode, dan tabel semua Tiket
   tasks/             <divisi>/f-NN-NN-<app>-NN-<slug>.md
+  test-cases.md      Daftar Test Case: indeks semua Test Case
+  test-cases/        file detail Test Case per Sub-Fitur
 apps/<app>/          repo terpisah, diabaikan .gitignore
 skills/              skill khusus project, termasuk project-commit
 .gitignore
@@ -56,7 +59,7 @@ skills/              skill khusus project, termasuk project-commit
 
 ## Install
 
-Pasang ketujuh skill di level user lewat [`skills`](https://www.npmjs.com/package/skills):
+Pasang kedelapan skill di level user lewat [`skills`](https://www.npmjs.com/package/skills):
 
 ```sh
 npx skills add sonysetiawan97/project-workflow -g --skill '*'
@@ -65,7 +68,7 @@ npx skills add sonysetiawan97/project-workflow -g --skill '*'
 CLI menanyakan agent yang dipasangi; tambahkan `-a claude-code` untuk langsung memilih Claude Code.
 
 - Update ke versi terbaru: `npx skills update -g`.
-- Uninstall: `npx skills remove -g --skill project-setup project-grilling project-prd project-fsd project-architecture project-contract project-task`.
+- Uninstall: `npx skills remove -g --skill project-setup project-grilling project-prd project-fsd project-architecture project-contract project-task project-test-case`.
 
 ## Cara Pakai
 
@@ -77,6 +80,7 @@ Semua skill dijalankan manual dengan mengetik namanya, misalnya `/project-setup`
 4. **Tech lead**: `/project-architecture`, setelah FSD ditulis, lalu `/project-contract`. Setiap file diusulkan agent dan dikonfirmasi tech lead. Pekerjaan fondasi (misalnya init migration) dicatat sebagai Fitur `F-00` di `architectures/overview.md`.
 5. **PM**: `/project-task`, setelah contract dikonfirmasi. Tiket diusulkan per Sub-Fitur dan per app, lalu dikonfirmasi PM. Jalankan lagi setelah PRD atau FSD berubah.
 6. **Siapa pun**, kapan saja ada perubahan di repo Project: `/project-commit`, skill bawaan di `skills/` Project, tidak di-install global. Skill menanyakan Tiket yang selesai, mengubah Status-nya jadi `review`, lalu commit dengan trailer `Tiket:` dan `ID-Project:`, plus `Co-Authored-By:` berisi nama model bila AI ikut mengerjakan. Cari commit sebuah Tiket dengan `git log --grep='Tiket: dev/f-01-02-api-01'`. Skill tidak push dan tidak menyentuh repo di `apps/`.
+7. **Siapa pun**: `/project-test-case`, setelah `project-task`. Skill mengusulkan Test Case per Sub-Fitur dan menulisnya setelah dikonfirmasi. Kolom `ready` diisi manual oleh reviewer, dan `Test Data Global` diisi manual.
 
 ## Lisensi
 
