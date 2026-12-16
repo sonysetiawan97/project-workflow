@@ -45,11 +45,13 @@ Versioning follows `contracts/README.md`: a new file starts at `0.1.0`. While th
 - Read `glossary.md`, every ADR in `architectures/adr/` (the `NNNN-<slug>.md` files; `README.md` holds the template, not an ADR), `docs/fsd.md`, the four files in `architectures/`, and everything in `contracts/`.
 - `apps/` holds code: read its routes and request/response types. Existing routes are the default answer; changing one is a contract change under the versioning rules.
 - For each confirmed service, list the upstream changes since its row's `Tanggal` in `contracts/README.md`: `Riwayat Perubahan` lines in `docs/prd.md` and `docs/fsd.md` dated on or after it, and the four `architectures/` files whose `Tanggal` is on or after it. A line dated on the row's own `Tanggal` counts only if the contract does not reflect it yet, so a change reviewed at that confirmation is not shown again.
-- List the services: every app in `architectures/overview.md` that exposes an HTTP API. A frontend that only serves pages to the browser is a consumer, not a service.
+- List the services: every app in `architectures/overview.md` that exposes an HTTP API. A frontend that only serves pages to the browser is a consumer, not a service. The list can be empty, for example a project with one frontend app and no integration between apps.
 
-Done when every service is marked absent, confirmed (its file has a row in `contracts/README.md`), or draft (its file has no row yet: left by a run that stopped before the tech lead confirmed it), and each confirmed service's upstream changes are known.
+Done when the list is known, every service in it is marked absent, confirmed (its file has a row in `contracts/README.md`), or draft (its file has no row yet: left by a run that stopped before the tech lead confirmed it), and each confirmed service's upstream changes are known.
 
 ### 2. Propose each service
+
+No services: skip to step 3.
 
 For each service, in `overview.md` order:
 
@@ -57,7 +59,7 @@ For each service, in `overview.md` order:
 2. Draft: go to step 3 with the draft as the proposal.
 3. Absent: derive the paths, operations and schemas from the FSD sub-features and `Fondasi` rows this service serves: flows give operations, `Field dan Validasi` gives schemas and error responses, `State dan Transisi` gives status enums. Ask the tech lead only what cannot be derived, one question at a time, recommended answer first, with the reason.
 4. Write the file, check it, then ask the tech lead to review it and say whether it is correct.
-5. Apply corrections, bump `info.version` as the versioning rules require, check again, and ask again, until the tech lead confirms. Then add or update the service's row in `contracts/README.md` (writing the file from its template if absent) with today as `Tanggal`; the row marks the file as confirmed.
+5. Apply corrections, bump `info.version` as the versioning rules require, check again, and ask again, until the tech lead confirms. Then add or update the service's row in `contracts/README.md` (writing the file from its template if absent) with today as `Tanggal`, and remove the `Tidak ada service.` line if step 3 wrote one earlier; the row marks the file as confirmed.
 
 The check: the file parses as YAML, `openapi` is `3.1.0`, no `{{` remains, and every local `$ref` resolves. One command covers the parse and the `$ref`s:
 
@@ -73,4 +75,6 @@ Done per file when the check passes and the tech lead confirms it. Done for the 
 
 `contracts/README.md` holds one `Daftar Service` row per confirmed service, written in step 2: its file, `info.version`, the apps that consume it (from `architectures/overview.md`), and the date it was last confirmed. Check the rows against the files, then ask the tech lead to confirm the index.
 
-Done when every file in `contracts/http/` has a row and the tech lead confirms. Report the ADRs written this session. Name the next step: `project-task`, run by the PM.
+No services: ask the tech lead to confirm that no app in `architectures/overview.md` exposes an HTTP API. If not confirmed, the list of services is wrong: stop and tell the user to run `project-architecture`. If confirmed, write `contracts/README.md` from its template if absent, delete the placeholder row so `Daftar Service` keeps only its header, and put `Tidak ada service. Dikonfirmasi tech lead YYYY-MM-DD.` under the table with today's date. `project-task` reads that date as the contract's newest `Tanggal`.
+
+Done when `contracts/README.md` exists with no `{{` left, every file in `contracts/http/` has a row, and the tech lead confirms. Report the ADRs written this session. Name the next step: `project-task`, run by the PM.
