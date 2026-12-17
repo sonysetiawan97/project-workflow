@@ -12,6 +12,7 @@ The agent proposes, the tech lead decides. Each of the four files in `architectu
 
 - Talk to the tech lead in Indonesian. Every file written into the project is in Indonesian.
 - Use the terms in `glossary.md`. Table and column names in `data-model.md` are lowercase snake_case.
+- Every diagram is a fenced `mermaid` code block, never an image or ASCII art.
 
 ## Files
 

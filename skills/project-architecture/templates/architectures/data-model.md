@@ -4,7 +4,7 @@
 
 ## ERD
 
-{{diagram relasi tabel, misalnya mermaid erDiagram.}}
+{{diagram relasi tabel dalam blok `mermaid` `erDiagram`.}}
 
 ## Tabel
 

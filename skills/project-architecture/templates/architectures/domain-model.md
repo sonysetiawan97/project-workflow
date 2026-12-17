@@ -16,4 +16,4 @@
 
 ## State Machine
 
-{{status entity dan transisinya; rujuk BR dari `docs/fsd.md`.}}
+{{status entity dan transisinya dalam blok `mermaid` `stateDiagram-v2`; rujuk BR dari `docs/fsd.md`.}}
