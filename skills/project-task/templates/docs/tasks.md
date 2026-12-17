@@ -17,7 +17,7 @@ Overview semua Tiket. File Tiket adalah sumber kebenaran: kolom `Status` di sini
 | `F-NN.NN` | Sub-Fitur, misalnya `F-01.02`: Sub-Fitur kedua dari Fitur `F-01` | `Daftar Sub-Fitur` di `docs/fsd.md`; `F-00.NN` di tabel `Fondasi` `architectures/overview.md` |
 | `BR-NNN` | Aturan Bisnis (Business Rule), misalnya `BR-003`; nomor global, bukan per Fitur | `docs/fsd.md` |
 | `ADR-NNNN` | catatan keputusan, misalnya `ADR-0002` | `architectures/adr/NNNN-<slug>.md` |
-| `<divisi>/f-NN-NN-<app>-NN` | ID Tiket, misalnya `dev/f-01-02-api-01`: Tiket pertama Divisi `dev` untuk Sub-Fitur `F-01.02` di app `api` | `docs/tasks/<divisi>/f-NN-NN-<app>-NN-<slug>.md` |
+| `<divisi>/f-NN-NN-<app>-NN` | ID Tiket, misalnya `dev/f-01-02-api-01`: Tiket pertama Divisi `dev` untuk Sub-Fitur `F-01.02` di app `api` | `docs/tasks/<divisi>/<app>/f-NN-NN-<app>-NN-<slug>.md` |
 | `todo` | Status: belum dikerjakan | field `Status` Tiket |
 | `in-progress` | Status: sedang dikerjakan | field `Status` Tiket |
 | `blocked` | Status: menunggu Tiket lain atau informasi | field `Status` Tiket |
@@ -28,4 +28,4 @@ Overview semua Tiket. File Tiket adalah sumber kebenaran: kolom `Status` di sini
 
 | ID | Judul | Sub-Fitur | Aplikasi | Status | Diblokir oleh | Path |
 |---|---|---|---|---|---|---|
-| {{dev/f-01-01-api-01}} | {{judul Tiket}} | {{F-01.01}} | {{folder di `apps/`}} | {{status dari file Tiket}} | {{ID Tiket, atau "Tidak ada."}} | {{`docs/tasks/dev/f-01-01-api-01-<slug>.md`}} |
+| {{dev/f-01-01-api-01}} | {{judul Tiket}} | {{F-01.01}} | {{folder di `apps/`}} | {{status dari file Tiket}} | {{ID Tiket, atau "Tidak ada."}} | {{`docs/tasks/dev/api/f-01-01-api-01-<slug>.md`}} |
