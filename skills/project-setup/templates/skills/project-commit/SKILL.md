@@ -12,6 +12,7 @@ Commit the changes in the Project repo, never in `apps/<app>/`: each app has its
 
 - Talk to the user in Indonesian. The commit message is in Indonesian, except the type (`feat`, `fix`, ...), the trailer keys, the IDs and the model name.
 - Use the terms in `glossary.md`.
+- Ask every question with a fixed set of answers as selectable options, using your question tool when you have one (for example `AskUserQuestion`); otherwise as a numbered list the user answers with a number. Never make the user type "ya" or "tidak".
 
 ## Template
 
@@ -46,7 +47,7 @@ Done when the changed files and the candidate Tickets are known.
 
 ### 2. Tickets
 
-Ask the user which Tickets this commit finishes, recommended answer first: the `in-progress` candidates. "None" is a valid answer.
+Ask the user which Tickets this commit finishes, as a multiple-choice question: one option per candidate Ticket, the `in-progress` ones first and marked as recommended, plus "Tidak ada".
 
 For each Ticket named, set its `Status` to `review` in the Ticket file and its `Status` cell in `docs/tasks.md`, in the same edit. A Ticket already `review` stays. A Ticket that is `done` is not changed back: tell the user and leave it out of the `Tiket:` lines.
 
@@ -54,9 +55,9 @@ Done when every named Ticket is `review` in its file and in `docs/tasks.md`.
 
 ### 3. Message
 
-Write the message from the template. Name your own model exactly as your system information gives it; never guess a version. Show the user the message and the list of files to commit, then apply corrections until the user confirms both. Leave out any file the user excludes, and warn before including a file that looks like a secret (`.env`, keys, credentials).
+Write the message from the template. Name your own model exactly as your system information gives it; never guess a version. Show the user the message and the list of files to commit, then ask with the options "Commit" and "Ubah"; on "Ubah", take the corrections and ask again, until the user picks "Commit". Leave out any file the user excludes, and warn before including a file that looks like a secret (`.env`, keys, credentials).
 
-Done when the user confirms, and no `{{` remains in the message.
+Done when the user picks "Commit", and no `{{` remains in the message.
 
 ### 4. Commit
 
