@@ -20,13 +20,13 @@ In this order; each builds on the ones before it.
 | Project path | Template | Holds |
 |---|---|---|
 | `architectures/overview.md` | `templates/architectures/overview.md` | system context, apps under `apps/`, integrations, Fondasi sub-features |
-| `architectures/stack.md` | `templates/architectures/stack.md` | technology per layer, non-functional targets |
+| `architectures/stack.md` | `templates/architectures/stack.md` | per app: technology per layer, non-functional targets |
 | `architectures/domain-model.md` | `templates/architectures/domain-model.md` | entities, aggregates, relations, state machines |
 | `architectures/data-model.md` | `templates/architectures/data-model.md` | ERD and tables |
 
-Follow each template exactly: same headings, same fields, same order, nothing added. Repeated blocks (`### {{nama_tabel}}`, table rows) repeat as often as needed. `Tanggal` is the date the file was last written or confirmed. A section with no answer holds "Belum diputuskan."
+Follow each template exactly: same headings, same fields, same order, nothing added. Repeated blocks (`## {{nama app}}`, `### {{nama_tabel}}`, table rows) repeat as often as needed. `Tanggal` is the date the file was last written or confirmed. A section with no answer holds "Belum diputuskan."
 
-The `Container` table in `overview.md` names each app's technology, so settle the technology per app while writing `overview.md`; `stack.md` then adds versions and the remaining layers.
+The `Container` table in `overview.md` names each app's technology, so settle the technology per app while writing `overview.md`; `stack.md` then adds versions and the remaining layers, in one `## {{nama app}}` section per app, named as in `Container`; a layer two apps share (a database, CI) appears in each app's section.
 
 Endpoint paths, payloads and schemas belong to `project-contract`. `overview.md` names which `contracts/http/<service>.openapi.yaml` covers each integration, not its content.
 
@@ -63,7 +63,7 @@ While proposing:
   - **PM first**: stop, as in the next bullet, so the PM/BA settles it in the FSD before the architecture builds on it.
 - The architecture needs a change to the FSD or PRD (a business rule that cannot be built, a missing feature): stop. Keep the confirmed files, tell the user to run `project-fsd` (or `project-grilling` and `project-prd` for a PRD change), then `project-architecture` again to resume.
 
-Done per file when the tech lead confirms it is reviewed and correct and no `{{` remains in it. Done for the step when all four are confirmed and they agree with each other and the sources: every entity uses its `glossary.md` term, every state machine cites `BR-NNN` IDs that exist in `docs/fsd.md`, every table in `data-model.md` belongs to an entity or aggregate in `domain-model.md`, or its `Keterangan` marks it as a technical table and names its owner (for example a session table), and every app in `overview.md` has a row in `stack.md`.
+Done per file when the tech lead confirms it is reviewed and correct and no `{{` remains in it. Done for the step when all four are confirmed and they agree with each other and the sources: every entity uses its `glossary.md` term, every state machine cites `BR-NNN` IDs that exist in `docs/fsd.md`, every table in `data-model.md` belongs to an entity or aggregate in `domain-model.md`, or its `Keterangan` marks it as a technical table and names its owner (for example a session table), and every app in `overview.md` has its own section in `stack.md`.
 
 ### 3. Close
 

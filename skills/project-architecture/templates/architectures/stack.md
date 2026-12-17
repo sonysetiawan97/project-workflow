@@ -2,13 +2,15 @@
 
 - **Tanggal:** YYYY-MM-DD
 
-## Teknologi
+## {{nama app}}
+
+### Teknologi
 
 | Lapisan | Teknologi | Versi | ADR |
 |---|---|---|---|
 | {{lapisan}} | {{teknologi}} | {{versi}} | {{ADR-NNNN, atau "Tidak ada."}} |
 
-## Kebutuhan Non-Fungsional
+### Kebutuhan Non-Fungsional
 
 | Aspek | Target |
 |---|---|
