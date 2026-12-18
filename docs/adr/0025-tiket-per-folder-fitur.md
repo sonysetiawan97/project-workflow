@@ -2,7 +2,7 @@
 
 - **Tanggal:** 2026-12-18
 - **Sumber:** percakapan 2026-12-18
-- **Status:** accepted
+- **Status:** superseded by ADR-0026
 - **Cakupan:** architecture
 - **Pemutus:** pemilik repo
 
