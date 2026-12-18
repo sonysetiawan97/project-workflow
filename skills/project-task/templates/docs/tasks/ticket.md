@@ -5,7 +5,7 @@
 - **Divisi:** {{divisi}}
 - **Status:** todo
 - **Aplikasi:** {{folder di `apps/`, misalnya `api`}}
-- **Rujukan:** {{F-01.02, BR-003, ADR-0002}}
+- **Rujukan:** {{F-01.02, BR-003, ADR-0002, skeleton.md: api}}
 - **Operasi Kontrak:** {{<service>: <operationId>, dipisah koma, atau "Tidak ada."}}
 - **Diblokir oleh:** {{dev/f-01-01-api-01, atau "Tidak ada."}}
 - **Penanggung Jawab:**

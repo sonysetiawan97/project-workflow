@@ -35,7 +35,7 @@ Both templates belong to this skill; `project-setup` does not copy them, so `doc
 | `ID Project`, `Project` | `ID Project` and the name from `docs/project.md` |
 | `Status` | `todo`, `in-progress`, `blocked`, `review`, `done`; a new Ticket is `todo` |
 | `Aplikasi` | one folder under `apps/`, as listed in `architectures/overview.md` |
-| `Rujukan` | the `F-NN.NN`, every `BR-NNN` the Ticket enforces, and any `ADR-NNNN` that constrains it |
+| `Rujukan` | the `F-NN.NN`, every `BR-NNN` the Ticket enforces, any `ADR-NNNN` that constrains it, and `skeleton.md: <app>` when its Aplikasi uses a Skeleton |
 | `Operasi Kontrak` | `<service>: <operationId>` for each operation in `contracts/http/<service>.openapi.yaml` the Ticket implements or calls; `<service>: <METHOD> <path>` when the operation has no `operationId`; "Tidak ada." when none |
 | `Diblokir oleh` | IDs of the Tickets that must be `done` first, from any division; no cycles |
 | `Penanggung Jawab` | written empty; whoever picks up the Ticket fills it by hand, in any form. This skill neither fills nor checks it |
@@ -51,7 +51,7 @@ The Ticket file is the source of truth for `Status`. Whoever changes a Ticket's 
 - `glossary.md` exists. If absent, stop and tell the user to run `project-setup`.
 - `docs/project.md` exists. If absent, stop and tell the user to run `project-setup`.
 - `contracts/README.md` exists. If absent, stop and tell the user to run `project-contract`.
-- Read `docs/project.md`, `glossary.md`, every ADR in `architectures/adr/` (the `NNNN-<slug>.md` files; `README.md` holds the template, not an ADR), `docs/prd.md`, `docs/fsd.md`, the four files in `architectures/`, everything in `contracts/`, and, if they exist, `docs/tasks.md` and every Ticket file under `docs/tasks/`.
+- Read `docs/project.md`, `glossary.md`, every ADR in `architectures/adr/` (the `NNNN-<slug>.md` files; `README.md` holds the template, not an ADR), `docs/prd.md`, `docs/fsd.md`, the five files in `architectures/`, everything in `contracts/`, and, if they exist, `docs/tasks.md` and every Ticket file under `docs/tasks/`.
 - List the divisions: the folders under `docs/tasks/`. If `docs/tasks/dev/` is absent, it is created in step 3. A `docs/tasks/dev/<app>/` folder is created with its first Ticket.
 - List the `Riwayat Perubahan` lines in `docs/prd.md` and `docs/fsd.md` dated after the newest `Tanggal` in `contracts/README.md` (a `Daftar Service` row's `Tanggal`, or the date on its `Tidak ada service.` line). If any exist, the contract may not reflect them: show them and ask the PM, recommended answer first, whether to stop so the tech lead runs `project-architecture` and `project-contract` first, or to continue and leave `Operasi Kontrak` for the affected Tickets as "Tidak ada." with the reason in `Catatan`.
 - Compare the sources with the existing `dev` Tickets:
@@ -64,7 +64,7 @@ Done when the divisions, the uncovered features and rules, and the stale Tickets
 
 For each feature in the queue:
 
-1. Derive the Tickets per sub-feature from its FSD section (flows, `Aturan Bisnis`, `Field dan Validasi`, `State dan Transisi`) or its `Fondasi` row, the operations tagged with its `F-NN.NN` in `contracts/`, the tables in `architectures/data-model.md`, and the apps in `architectures/overview.md`.
+1. Derive the Tickets per sub-feature from its FSD section (flows, `Aturan Bisnis`, `Field dan Validasi`, `State dan Transisi`) or its `Fondasi` row, the operations tagged with its `F-NN.NN` in `contracts/`, the tables in `architectures/data-model.md` (a `Bawaan` table already exists in the app; a Ticket builds only what is `Tambahan` or `Diubah`), and the apps in `architectures/overview.md`.
 2. Show the PM the proposed list: ID, title, Aplikasi, the `BR-NNN` and operations each covers, and `Diblokir oleh`. Ask only what cannot be derived, one question at a time, recommended answer first, with the reason.
 3. Apply corrections until the PM confirms the list, then write each Ticket from its template.
 

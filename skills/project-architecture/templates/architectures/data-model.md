@@ -10,6 +10,8 @@
 
 ### {{nama_tabel}}
 
-| Kolom | Tipe | Constraint | Keterangan |
-|---|---|---|---|
-| {{kolom}} | {{tipe}} | {{constraint}} | {{keterangan}} |
+- **Asal:** {{`Bawaan <skeleton>`, `Diubah ADR-NNNN`, atau `Tambahan`}}
+
+| Kolom | Tipe | Constraint | Asal | Keterangan |
+|---|---|---|---|---|
+| {{kolom}} | {{tipe}} | {{constraint}} | {{`Bawaan`, `Diubah ADR-NNNN`, atau `Tambahan`}} | {{keterangan}} |

@@ -8,9 +8,9 @@
 
 ## Container
 
-| App | Path | Tanggung Jawab | Teknologi |
-|---|---|---|---|
-| {{nama app}} | {{apps/<app>/}} | {{tanggung jawab}} | {{teknologi}} |
+| App | Path | Tanggung Jawab | Teknologi | Skeleton |
+|---|---|---|---|---|
+| {{nama app}} | {{apps/<app>/}} | {{tanggung jawab}} | {{teknologi}} | {{nama Skeleton dan ADR-NNNN, atau "Tanpa Skeleton" dan ADR-NNNN}} |
 
 ## Integrasi
 

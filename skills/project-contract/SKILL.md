@@ -31,6 +31,7 @@ The agent proposes, the tech lead decides. Each service's OpenAPI file is derive
 | Field and parameter | snake_case, matching the column in `architectures/data-model.md` when one exists | `tanggal_lahir` |
 | Operation tags | the `F-NN.NN` of every sub-feature it serves, from the FSD or the `Fondasi` table in `architectures/overview.md` | `tags: [F-01.02]` |
 | Operation `description` | ends with the BR IDs the operation enforces | `Menegakkan BR-003, BR-007.` |
+| Skeleton | the service app's `Konvensi Bawaan` in `architectures/skeleton.md` wins: route prefix, error shape, auth operations, role code enums. A deviation cites its ADR in the `description` of the operation or schema it changes | `/api/v1/...`, `enum: [central-admin]` |
 
 Versioning follows `contracts/README.md`: a new file starts at `0.1.0`. While the version is `0.x`, every change bumps the minor and needs no ADR, because no consumer has been released against it. The tech lead sets `1.0.0` when the first consumer app is released; from then on a non-breaking change bumps the minor, and a breaking change bumps the major and needs an ADR with `Cakupan: contract`, `Pemutus: tech lead`, `Sumber: sesi contract YYYY-MM-DD`.
 
@@ -40,11 +41,11 @@ Versioning follows `contracts/README.md`: a new file starts at `0.1.0`. While th
 
 - `glossary.md` exists. If absent, stop and tell the user to run `project-setup`.
 - `docs/fsd.md` exists. If absent, stop and tell the user to run `project-fsd`. If its `Status` is `draft`, warn the user that the FSD is not approved yet and continue.
-- All four files in `architectures/` exist. If any is absent, stop and tell the user to run `project-architecture`.
+- All five files in `architectures/` exist. If any is absent, stop and tell the user to run `project-architecture`.
 - No ADR change is pending. An ADR whose `Konsekuensi` has a `FSD perlu diubah:` line that no `Riwayat Perubahan` line in `docs/fsd.md` names, or an `architectures/ perlu diubah:` line whose named files do not all cite the ADR: stop, and tell the user to run `project-fsd` or `project-architecture` first.
-- Read `glossary.md`, every ADR in `architectures/adr/` (the `NNNN-<slug>.md` files; `README.md` holds the template, not an ADR), `docs/fsd.md`, the four files in `architectures/`, and everything in `contracts/`.
+- Read `glossary.md`, every ADR in `architectures/adr/` (the `NNNN-<slug>.md` files; `README.md` holds the template, not an ADR), `docs/fsd.md`, the five files in `architectures/`, and everything in `contracts/`.
 - `apps/` holds code: read its routes and request/response types. Existing routes are the default answer; changing one is a contract change under the versioning rules.
-- For each confirmed service, list the upstream changes since its row's `Tanggal` in `contracts/README.md`: `Riwayat Perubahan` lines in `docs/prd.md` and `docs/fsd.md` dated on or after it, and the four `architectures/` files whose `Tanggal` is on or after it. A line dated on the row's own `Tanggal` counts only if the contract does not reflect it yet, so a change reviewed at that confirmation is not shown again.
+- For each confirmed service, list the upstream changes since its row's `Tanggal` in `contracts/README.md`: `Riwayat Perubahan` lines in `docs/prd.md` and `docs/fsd.md` dated on or after it, and the five `architectures/` files whose `Tanggal` is on or after it. A line dated on the row's own `Tanggal` counts only if the contract does not reflect it yet, so a change reviewed at that confirmation is not shown again.
 - List the services: every app in `architectures/overview.md` that exposes an HTTP API. A frontend that only serves pages to the browser is a consumer, not a service. The list can be empty, for example a project with one frontend app and no integration between apps.
 
 Done when the list is known, every service in it is marked absent, confirmed (its file has a row in `contracts/README.md`), or draft (its file has no row yet: left by a run that stopped before the tech lead confirmed it), and each confirmed service's upstream changes are known.
@@ -67,9 +68,11 @@ The check: the file parses as YAML, `openapi` is `3.1.0`, no `{{` remains, and e
 python3 -c 'import sys,re,yaml; t=open(sys.argv[1]).read(); d=yaml.safe_load(t); bad=["/".join(r) for r in re.findall(r"#/components/(\w+)/([\w.-]+)", t) if r[1] not in (d.get("components") or {}).get(r[0], {})]; print("ref putus:", bad or "tidak ada"); sys.exit(bool(bad))' <file>
 ```
 
+A proposal that differs from the service app's `Konvensi Bawaan` or `Sengaja Tidak Ada` in `architectures/skeleton.md` (a refresh token the Skeleton leaves out, another error shape) is a deviation. Ask the tech lead, recommended answer first: follow the Skeleton, or deviate. A deviation that touches only the contract gets an ADR with `Cakupan: contract`; one that also changes `architectures/` (a table, a role code) stops as below.
+
 The contract needs a change to `architectures/`, the FSD or the PRD (a missing entity, an unbuildable rule): stop. Keep the confirmed files and the current draft, and name the draft in the stop message. Tell the user which skills to run, in order: a change that also adds behaviour for an actor (a setting, a screen, a flow) goes to `project-fsd` first, then `project-architecture`; a purely technical gap goes to `project-architecture` alone. Then run `project-contract` again to resume. A domain term that settles goes into `glossary.md`, following the template in its header comment. The definition says what the term is, not what it does.
 
-Done per file when the check passes and the tech lead confirms it. Done for the step when every service is confirmed, every sub-feature that calls a service has at least one operation tagged with its `F-NN.NN`, and every cited `BR-NNN` exists in `docs/fsd.md`.
+Done per file when the check passes and the tech lead confirms it. Done for the step when every service is confirmed, every sub-feature that calls a service has at least one operation tagged with its `F-NN.NN`, every cited `BR-NNN` exists in `docs/fsd.md`, and every operation and schema matches its app's `Konvensi Bawaan` in `architectures/skeleton.md` or cites the ADR that deviates. Show the mismatches to the tech lead; the step is not done while one is left.
 
 ### 3. Index
 

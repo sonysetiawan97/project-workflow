@@ -25,7 +25,7 @@ _Hindari_: Output, file, dokumen hasil
 
 **Template**:
 Kerangka heading dan field yang wajib diikuti persis oleh sebuah Artefak.
-_Hindari_: Format, contoh, skeleton
+_Hindari_: Format, contoh
 
 **Template Bersama**:
 Template yang dipakai lebih dari satu skill (ADR, glossary) dan disalin ke Project oleh `project-setup`.
@@ -74,6 +74,10 @@ _Hindari_: Prioritas (tanpa keterangan), severity
 **Daftar Test Case**:
 `docs/test-cases.md`, indeks berisi Test Data Global, Coverage per Sub-Fitur, dan tabel semua Test Case dengan Status yang disalin dari file detail.
 _Hindari_: Test plan, test suite, traceability matrix
+
+**Skeleton**:
+Codebase awal yang menjadi dasar sebuah app, misalnya `node-bono`, `go-bono`, atau `laravel`, beserta tabel, konvensi, dan kontrak tetap bawaannya; dipilih per app lewat ADR dan diringkas di `architectures/skeleton.md`.
+_Hindari_: Boilerplate, template, starter
 
 **Contract**:
 Spesifikasi OpenAPI antar-app di `contracts/` yang wajib diikuti kode.

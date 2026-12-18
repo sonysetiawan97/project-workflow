@@ -22,7 +22,7 @@ Kumpulan skill untuk membangun project dari nol: skeleton, grilling PM, PRD, FSD
 AGENTS.md            sumber utama instruksi agent
 CLAUDE.md            berisi @AGENTS.md
 glossary.md
-architectures/       overview.md, domain-model.md, data-model.md, stack.md
+architectures/       overview.md, skeleton.md, stack.md, domain-model.md, data-model.md
   adr/               README.md (template ADR), 0001-<slug>.md, ...
 contracts/           README.md, http/<service>.openapi.yaml
 docs/
@@ -77,7 +77,7 @@ Semua skill dijalankan manual dengan mengetik namanya, misalnya `/project-setup`
 1. **Siapa pun**, di folder project baru: `/project-setup`. Skill menanyakan nama, deskripsi, email Peserta, dan Divisi, lalu membuat ID Project dan menyalin `project-commit` ke `skills/`. Jalankan lagi untuk mengubah Peserta.
 2. **PM**: `/project-grilling`, lalu `/project-prd` di percakapan yang sama. PRD disusun dari rekap grilling, jadi jangan membuka percakapan baru di antara keduanya.
 3. **PM/BA**: `/project-fsd`, setelah PRD ditulis. Setiap fitur dipecah jadi Sub-Fitur. Boleh dilanjutkan di percakapan baru; skill melanjutkan dari fitur yang belum ditulis.
-4. **Tech lead**: `/project-architecture`, setelah FSD ditulis, lalu `/project-contract`. Setiap file diusulkan agent dan dikonfirmasi tech lead. Pekerjaan fondasi (misalnya init migration) dicatat sebagai Fitur `F-00` di `architectures/overview.md`.
+4. **Tech lead**: `/project-architecture`, setelah FSD ditulis, lalu `/project-contract`. Setiap file diusulkan agent dan dikonfirmasi tech lead. Pekerjaan fondasi (misalnya init migration) dicatat sebagai Fitur `F-00` di `architectures/overview.md`. Skeleton tiap app diputuskan lebih dulu dan harus sudah ada di `apps/<app>/` (atau salinan lokalnya); model data dan contract ditulis sebagai selisih dari Skeleton, dan setiap penyimpangan menjadi ADR sebelum Tiket dibuat.
 5. **PM**: `/project-task`, setelah contract dikonfirmasi. Tiket diusulkan per Sub-Fitur dan per app, lalu dikonfirmasi PM. Jalankan lagi setelah PRD atau FSD berubah.
 6. **Siapa pun**, kapan saja ada perubahan di repo Project: `/project-commit`, skill bawaan di `skills/` Project, tidak di-install global. Skill menanyakan Tiket yang selesai, mengubah Status-nya jadi `review`, lalu commit dengan trailer `Tiket:` dan `ID-Project:`, plus `Co-Authored-By:` berisi nama model bila AI ikut mengerjakan. Cari commit sebuah Tiket dengan `git log --grep='Tiket: dev/f-01-02-api-01'`. Skill tidak push dan tidak menyentuh repo di `apps/`.
 7. **Siapa pun**: `/project-test-case`, setelah `project-task`. Skill mengusulkan Test Case per Sub-Fitur dan menulisnya setelah dikonfirmasi. Kolom `ready` diisi manual oleh reviewer, dan `Test Data Global` diisi manual.

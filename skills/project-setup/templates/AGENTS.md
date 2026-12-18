@@ -10,7 +10,7 @@
 | `docs/project.md` | ID Project, nama, deskripsi, Peserta | `project-setup` |
 | `docs/prd.md` | PRD | `project-prd` |
 | `docs/fsd.md` | FSD | `project-fsd` |
-| `architectures/` | model domain, sistem, data, stack | `project-architecture` |
+| `architectures/` | model domain, sistem, data, stack, bawaan Skeleton per app | `project-architecture` |
 | `architectures/adr/` | catatan keputusan semua cakupan; template di `architectures/adr/README.md` | skill yang sedang memutuskan |
 | `contracts/` | OpenAPI antar-app, sumber kebenaran antarmuka | `project-contract` |
 | `docs/tasks.md` | Daftar Task: arti kode rujukan dan tabel semua Tiket | `project-task` |
@@ -26,6 +26,8 @@
 - Pakai istilah dari `glossary.md`.
 - Ubah `contracts/` dulu, baru kode di `apps/`.
 - Keputusan yang sulit dibalik dicatat sebagai ADR.
+- Agen yang mengerjakan Tiket hanya mengubah kode di `apps/<app>/`, `Status` dan `Komentar` Tiket, dan `docs/tasks.md`. Agen itu tidak menulis ADR dan tidak mengubah `architectures/`, `contracts/`, `glossary.md`, `docs/prd.md`, `docs/fsd.md`, atau dokumen dan ADR bawaan Skeleton di `apps/<app>/`.
+- Tiket yang bertentangan dengan `architectures/`, `contracts/`, atau Skeleton dihentikan: `Status` menjadi `blocked`, dan `Komentar` bertanggal menyebut file dan baris yang bertentangan serta rujukan Skeleton-nya. Tech lead memperbaikinya lewat `project-architecture` atau `project-contract`, lalu Tiket dilanjutkan.
 - Yang mengubah `Status` sebuah Tiket juga mengubah kolom `Status` Tiket itu di `docs/tasks.md`, di edit yang sama.
 - Hapus `.gitkeep` dari folder yang sudah berisi file lain.
 
