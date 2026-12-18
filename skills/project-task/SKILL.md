@@ -18,7 +18,7 @@ The agent proposes, the PM decides. Each sub-feature, from the FSD and from the 
 | Project path | Template |
 |---|---|
 | `docs/tasks.md` | `templates/docs/tasks.md` |
-| `docs/tasks/<division>/<app>/f-NN-NN-<app>-NN-<slug>.md` | `templates/docs/tasks/ticket.md` |
+| `docs/tasks/<division>/<feature>/f-NN-NN-<app>-NN-<slug>.md` | `templates/docs/tasks/ticket.md` |
 
 Both templates belong to this skill; `project-setup` does not copy them, so `docs/tasks.md` does not exist before this skill runs. Follow each template exactly: same headings, same fields, same order, nothing added. A field or section with no answer holds the sentence its placeholder names ("Tidak ada."); `Penanggung Jawab` is the exception and stays empty.
 
@@ -26,9 +26,10 @@ Both templates belong to this skill; `project-setup` does not copy them, so `doc
 
 | Item | Rule |
 |---|---|
-| Path | `docs/tasks/<division>/<app>/f-NN-NN-<app>-NN-<slug>.md`: one folder per app under the division, also when the project has one app; no deeper subfolders |
+| Path | `docs/tasks/<division>/<feature>/f-NN-NN-<app>-NN-<slug>.md`: one folder per feature under the division; no app folder and no deeper subfolders |
+| `<feature>` | lowercase kebab-case from the feature's `Nama` in the `Fitur` table of `docs/prd.md`, `fondasi` for `F-00`; also the branch name `feat/<feature>`. Set when the feature's first Ticket is written and never renamed, even when the `Nama` changes. A feature's existing folder is the one whose Ticket files start with its `f-NN-` |
 | First and second `NN` | the sub-feature's ID: `F-03.02` gives `f-03-02`; `F-00.NN` for a `Fondasi` row |
-| `<app>` | the Ticket's `Aplikasi`, its folder name under `apps/`; the same name in the folder and the file name |
+| `<app>` | the Ticket's `Aplikasi`, its folder name under `apps/` |
 | Last `NN` | two digits from `01`, the Ticket's order within its sub-feature, app and division; blockers first |
 | `<slug>` | lowercase kebab-case from the title |
 | ID | `<division>/f-NN-NN-<app>-NN`, e.g. `dev/f-01-02-api-01`; never renumbered or reused. A new Ticket takes the highest last number for its sub-feature, app and division plus one |
@@ -52,7 +53,7 @@ The Ticket file is the source of truth for `Status`. Whoever changes a Ticket's 
 - `docs/project.md` exists. If absent, stop and tell the user to run `project-setup`.
 - `contracts/README.md` exists. If absent, stop and tell the user to run `project-contract`.
 - Read `docs/project.md`, `glossary.md`, every ADR in `architectures/adr/` (the `NNNN-<slug>.md` files; `README.md` holds the template, not an ADR), `docs/prd.md`, `docs/fsd.md`, the five files in `architectures/`, everything in `contracts/`, and, if they exist, `docs/tasks.md` and every Ticket file under `docs/tasks/`.
-- List the divisions: the folders under `docs/tasks/`. If `docs/tasks/dev/` is absent, it is created in step 3. A `docs/tasks/dev/<app>/` folder is created with its first Ticket.
+- List the divisions: the folders under `docs/tasks/`. If `docs/tasks/dev/` is absent, it is created in step 3. A `docs/tasks/dev/<feature>/` folder is created with its first Ticket.
 - List the `Riwayat Perubahan` lines in `docs/prd.md` and `docs/fsd.md` dated after the newest `Tanggal` in `contracts/README.md` (a `Daftar Service` row's `Tanggal`, or the date on its `Tidak ada service.` line). If any exist, the contract may not reflect them: show them and ask the PM, recommended answer first, whether to stop so the tech lead runs `project-architecture` and `project-contract` first, or to continue and leave `Operasi Kontrak` for the affected Tickets as "Tidak ada." with the reason in `Catatan`.
 - Compare the sources with the existing `dev` Tickets:
   - A sub-feature in the FSD or in `Fondasi` with no `dev` Ticket, or a `BR-NNN` in the FSD that no `dev` Ticket's `Rujukan` cites, is **uncovered**.
@@ -80,7 +81,7 @@ Done per feature when the PM confirms its Tickets and they are written. Done for
 
 ### 3. Index
 
-Write `docs/tasks.md` from its template, replacing the whole file: `## Project` copied from `docs/project.md` (`Peserta` as one comma-separated line of emails), `## Arti Kode` as in the template, then one `## <division>` section per folder under `docs/tasks/`, in folder-name order. Each section's table has one row per Ticket file in that folder's app folders, in ID order, every cell copied from the Ticket file, `Status` included. A division with no Tickets holds the sentence "Belum ada Tiket." instead of a table. Remove `.gitkeep` from `docs/tasks/dev/` once it holds an app folder.
+Write `docs/tasks.md` from its template, replacing the whole file: `## Project` copied from `docs/project.md` (`Peserta` as one comma-separated line of emails), `## Arti Kode` as in the template, then one `## <division>` section per folder under `docs/tasks/`, in folder-name order. Each section's table has one row per Ticket file in that folder's feature folders, in ID order, every cell copied from the Ticket file, `Status` included. A division with no Tickets holds the sentence "Belum ada Tiket." instead of a table. Remove `.gitkeep` from `docs/tasks/dev/` once it holds a feature folder.
 
 Then give the PM the path `docs/tasks.md` and the number of Tickets per feature, and ask the PM to confirm. The confirmation lives in this session; `docs/tasks.md` has no `Status` field.
 
