@@ -14,7 +14,7 @@
 | `architectures/adr/` | catatan keputusan semua cakupan; template di `architectures/adr/README.md` | skill yang sedang memutuskan |
 | `contracts/` | OpenAPI antar-app, sumber kebenaran antarmuka | `project-contract` |
 | `docs/tasks.md` | Daftar Task: arti kode rujukan dan tabel semua Tiket | `project-task` |
-| `docs/tasks/<divisi>/<fitur>/` | Tiket per divisi dan Fitur, folder bernama slug Fitur (basis branch `feat/<fitur>`), `f-NN-NN-<app>-NN-<slug>.md` | `project-task` |
+| `docs/tasks/<divisi>/<app>/<fitur>/` | Tiket per divisi, app, dan Fitur, folder Fitur bernama slug Fitur (basis branch `feat/<fitur>`), `f-NN-NN-<app>-NN-<slug>.md` | `project-task` |
 | `apps/<app>/` | kode aplikasi | divisi dev |
 | `skills/` | skill khusus project, termasuk skill bawaan `project-commit`; aturan di `skills/README.md` | tim; `project-commit` disalin `project-setup` |
 

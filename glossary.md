@@ -56,7 +56,7 @@ Aturan perilaku sistem di FSD dengan ID global `BR-001`.
 _Hindari_: Business rule, rule
 
 **Tiket**:
-Satu unit kerja kecil satu Divisi untuk satu Sub-Fitur dan satu Aplikasi, disimpan di `docs/tasks/<divisi>/<fitur>/f-NN-NN-<app>-NN-<slug>.md` (`<fitur>` slug `Nama` Fitur, `fondasi` untuk `F-00`) dan dirujuk `<divisi>/f-NN-NN-<app>-NN`, misalnya `dev/f-01-02-api-01`.
+Satu unit kerja kecil satu Divisi untuk satu Sub-Fitur dan satu Aplikasi, disimpan di `docs/tasks/<divisi>/<app>/<fitur>/f-NN-NN-<app>-NN-<slug>.md` (`<fitur>` slug `Nama` Fitur, `fondasi` untuk `F-00`) dan dirujuk `<divisi>/f-NN-NN-<app>-NN`, misalnya `dev/f-01-02-api-01`.
 _Hindari_: Issue, task, sub-task
 
 **Daftar Task**:
